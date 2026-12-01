@@ -1,0 +1,16 @@
+{
+  "name": "ag-stitch-skybuild",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "python -m pytest -v",
+    "test:quick": "python -m pytest -q"
+  },
+  "devDependencies": {
+    "vite": "^8.0.12"
+  }
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkybuildUK - Drone & Unreal Engine Expertise</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/styles/style.css">
+    <link rel="icon" type="image/png" href="/icon.png">
+  </head>
+  <body>
+    <nav class="nav" id="nav">
+      <div class="nav-container">
+        <div class="logo">
+          <img src="/icon.png" alt="SkybuildUK Logo" id="logo-img" />
+          <span id="logo-text" style="display:none;">SKYBUILD<span class="accent">UK</span></span>
+        </div>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#team">Our Team</a></li>
+          <li><a href="#contact" class="btn-primary">Contact Us</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <header class="hero" id="home">
+      <div class="hero-bg">
+        <img src="/Background.png" alt="Hero Background">
+        <div class="overlay"></div>
+      </div>
+      <div class="hero-content fade-in-up">
+        <h1>Building the Future with <br/><span class="text-gradient">Precision & Vision</span></h1>
+        <p>Expert drone operations, construction monitoring, and cutting-edge Unreal Engine visualization.</p>
+        <div class="hero-buttons">
+          <a href="#team" class="btn-primary">Meet Our Experts</a>
+          <a href="#services" class="btn-secondary">Explore Services</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="services" id="services">
+      <div class="container">
+        <h2 class="section-title fade-in-up">Our Capabilities</h2>
+        <div class="grid">
+          <div class="card fade-in-up" style="transition-delay: 0.1s;">
+            <div class="card-icon">🚁</div>
+            <h3>Drone Operations</h3>
+            <p>Advanced aerial surveys, site inspections, and precise photogrammetry tailored for construction projects.</p>
+            <a href="./drone-operations.html" class="btn-secondary" style="margin-top: 20px; display: inline-block; padding: 8px 16px; font-size: 0.9rem;">Explore Drone Operations</a>
+          </div>
+          <div class="card fade-in-up" style="transition-delay: 0.2s;">
+            <div class="card-icon">🏗️</div>
+            <h3>Construction Monitoring</h3>
+            <p>Track progress, manage logistics, and ensure compliance using real-time data and high-resolution imagery.</p>
+          </div>
+          <div class="card fade-in-up" style="transition-delay: 0.3s;">
+            <div class="card-icon">🎮</div>
+            <h3>Unreal Engine</h3>
+            <p>Immersive 3D architectural visualizations, real-time walkthroughs, and interactive digital twins.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="team" id="team">
+      <div class="container">
+        <h2 class="section-title fade-in-up">Our Expert Team</h2>
+        <div class="team-grid">
+          <div class="team-card fade-in-up" style="transition-delay: 0.1s;">
+            <div class="team-image-wrapper">
+              <img src="/saul.png" alt="Saul Fitzpatrick">
+            </div>
+            <div class="team-info">
+              <h3>Saul Fitzpatrick</h3>
+              <p class="role">Drone and Construction Expert</p>
+              <p class="bio">Leveraging advanced drone technology to provide actionable construction insights.</p>
+            </div>
+          </div>
+          <div class="team-card fade-in-up" style="transition-delay: 0.3s;">
+            <div class="team-image-wrapper">
+              <img src="/ben.png" alt="Ben Hiron-Grimes">
+            </div>
+            <div class="team-info">
+              <h3>Ben Hiron-Grimes</h3>
+              <p class="role">Unreal Engine Expert</p>
+              <p class="bio">Transforming blueprints into highly interactive and realistic digital environments.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <div class="container footer-content">
+        <div class="footer-brand">
+          <h2>SKYBUILD<span class="accent">UK</span></h2>
+          <p>Innovating the intersection of construction and technology.</p>
+        </div>
+        <div class="footer-links">
+          <p>&copy; 2026 SkybuildUK. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>

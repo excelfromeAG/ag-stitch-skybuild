@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drone Operations | SkybuildUK</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/styles/style.css">
+    <link rel="icon" type="image/png" href="/icon.png">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?v=3"></script>
+    <style>
+      .drone-hero {
+        min-height: 60vh;
+        background: linear-gradient(180deg, rgba(11, 15, 25, 0.4) 0%, rgba(11, 15, 25, 1) 100%), url('/Background.png') center/cover no-repeat;
+        display: flex;
+        align-items: center;
+        position: relative;
+        padding-top: 100px;
+      }
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+        margin-bottom: 20px;
+        transition: transform 0.3s ease;
+      }
+      .back-link:hover {
+        transform: translateX(-5px);
+      }
+      .fleet-section {
+        padding: 80px 24px;
+      }
+      .fleet-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 32px;
+        margin-top: 40px;
+      }
+      .spec-list {
+        margin-top: 16px;
+        list-style: none;
+      }
+      .spec-list li {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        font-size: 0.95rem;
+      }
+      .spec-list li span:first-child {
+        color: var(--text-muted);
+      }
+      .spec-list li span:last-child {
+        font-weight: 600;
+        color: var(--accent);
+      }
+      .interactive-demo {
+        background: rgba(20, 26, 40, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 16px;
+        padding: 40px;
+        margin-top: 60px;
+        backdrop-filter: blur(10px);
+      }
+      .demo-controls {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+      }
+      .demo-btn {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #fff;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+      .demo-btn.active, .demo-btn:hover {
+        background: var(--primary);
+        border-color: var(--accent);
+      }
+      .map-viewport {
+        height: 400px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        position: relative;
+      }
+      .map-panel {
+        background: #070a12;
+        border-radius: 12px;
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        position: relative;
+        overflow: hidden;
+        box-shadow: inset 0 0 40px rgba(0, 240, 255, 0.15);
+        height: 100%;
+      }
+      .radar-line {
+        position: absolute;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        top: 0;
+        left: 0;
+        animation: scan 6s linear infinite;
+        opacity: 0.5;
+        z-index: 2;
+      }
+      @keyframes scan {
+        0% { top: 0%; }
+        100% { top: 100%; }
+      }
+      .drone-marker {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: #ff0055;
+        border: 2px solid #fff;
+        border-radius: 50%;
+        box-shadow: 0 0 15px #ff0055;
+        transition: all 1.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+        z-index: 5;
+        transform: translate(-50%, -50%);
+      }
+      .drone-marker::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: -2px;
+        left: -2px;
+        border: 2px solid #ff0055;
+        border-radius: 50%;
+        animation: ripple 2s infinite ease-out;
+      }
+      @keyframes ripple {
+        0% { transform: scale(1); opacity: 1; }
+        100% { transform: scale(3); opacity: 0; }
+      }
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      .leaflet-container {
+        background: #070a12 !important;
+        font-family: var(--font-sans) !important;
+      }
+      .custom-drone-icon {
+        background: #ff0055;
+        border: 2px solid #fff;
+        border-radius: 50%;
+        box-shadow: 0 0 15px #ff0055;
+        transition: transform 0.5s ease;
+      }
+      .custom-drone-icon::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: -2px;
+        left: -2px;
+        border: 2px solid #ff0055;
+        border-radius: 50%;
+        animation: ripple 2s infinite ease-out;
+      }
+      .custom-wp-icon {
+        background: var(--accent);
+        border: 1px solid #fff;
+        border-radius: 50%;
+        box-shadow: 0 0 5px var(--accent);
+      }
+      .custom-wp-icon.visited {
+        background: #00ff66;
+        box-shadow: 0 0 10px #00ff66;
+      }
+      .status-panel {
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        background: rgba(7, 10, 18, 0.9);
+        padding: 16px;
+        border-radius: 8px;
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        font-family: monospace;
+        font-size: 0.85rem;
+        z-index: 1000; /* overlay on Leaflet */
+        color: #00f0ff;
+        text-shadow: 0 0 5px rgba(0, 240, 255, 0.5);
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="nav scrolled">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="./index.html"><img src="/icon.png" alt="SkybuildUK Logo" id="logo-img" /></a>
+        </div>
+        <ul class="nav-links">
+          <li><a href="./index.html#home">Home</a></li>
+          <li><a href="./index.html#services">Services</a></li>
+          <li><a href="./index.html#team">Our Team</a></li>
+          <li><a href="./index.html#contact" class="btn-primary">Contact Us</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <header class="drone-hero">
+      <div class="container">
+        <a href="./index.html" class="back-link">← Back to Overview</a>
+        <h1 class="fade-in-up visible"><span class="text-gradient">Drone Operations</span> & Aerial Surveys</h1>
+        <p class="fade-in-up visible" style="max-width: 600px; margin-top: 16px; color: var(--text-muted);">
+          CAA-licensed aerial intelligence capturing precise 2D photogrammetry, high-density LiDAR terrain scans, comprehensive site progress tracking, and subsurface Ground Penetrating Radar (GPR) utility mapping.
+        </p>
+      </div>
+    </header>
+
+    <section class="fleet-section">
+      <div class="container">
+        <h2 class="section-title">Drone Fleet & Technology</h2>
+        
+        <div class="fleet-grid">
+          <!-- Fleet 1 -->
+          <div class="card">
+            <div class="card-icon">🚁</div>
+            <h3>DJI Matrice 350 RTK</h3>
+            <p>Our flagship heavy-duty platform for enterprise-grade surveying and high-precision mapping under adverse weather conditions.</p>
+            <ul class="spec-list">
+              <li><span>Max Flight Time</span><span>55 Minutes</span></li>
+              <li><span>Payload Support</span><span>LiDAR, Thermal, RGB Zoom</span></li>
+              <li><span>RTK Precision</span><span>Centimeter-level accuracy</span></li>
+              <li><span>IP Rating</span><span>IP55 Weatherproof</span></li>
+            </ul>
+          </div>
+          
+          <!-- Fleet 2 -->
+          <div class="card">
+            <div class="card-icon">✈️</div>
+            <h3>DJI Mavic 3 Enterprise</h3>
+            <p>Rapid deployment inspection drone with a mechanical shutter to prevent motion blur during high-speed mapping flights.</p>
+            <ul class="spec-list">
+              <li><span>Max Flight Time</span><span>45 Minutes</span></li>
+              <li><span>Camera Sensor</span><span>4/3 CMOS, 20MP</span></li>
+              <li><span>Shutter</span><span>Mechanical (1/2000s)</span></li>
+              <li><span>Portability</span><span>Compact Foldable</span></li>
+            </ul>
+          </div>
+
+          <!-- Fleet 3 -->
+          <div class="card">
+            <div class="card-icon">📡</div>
+            <h3>Zenmuse L2 LiDAR</h3>
+            <p>High-accuracy aerial LiDAR payload that penetrates dense vegetation to deliver accurate digital elevation models (DEM).</p>
+            <ul class="spec-list">
+              <li><span>Detection Range</span><span>Up to 450m</span></li>
+              <li><span>Point Cloud Rate</span><span>240,000 pts/s</span></li>
+              <li><span>Vertical Accuracy</span><span>4 cm</span></li>
+              <li><span>Penetration</span><span>3 Returns</span></li>
+            </ul>
+          </div>
+
+          <!-- Fleet 4 -->
+          <div class="card">
+            <div class="card-icon">🔍</div>
+            <h3>Ground Penetrating Radar (GPR)</h3>
+            <p>High-frequency electromagnetic pulse scanning to map subsurface utilities, concrete reinforcement structures, and void detection without excavation.</p>
+            <ul class="spec-list">
+              <li><span>Penetration Depth</span><span>Up to 10m (soil dependent)</span></li>
+              <li><span>Frequency Range</span><span>200 MHz - 2 GHz Dual</span></li>
+              <li><span>Scan Accuracy</span><span>Sub-centimeter grid</span></li>
+              <li><span>Output Formats</span><span>3D CAD, BIM, GIS Layer</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive Mission Planner Demo -->
+        <div class="interactive-demo">
+          <h3>Interactive Mission Planner Simulator</h3>
+          <p style="color: var(--text-muted); margin-bottom: 20px;">
+            Choose a preset site, enter a Postcode/WGS84 coordinate, or click directly on the Google Satellite map to plot custom flight path waypoints.
+          </p>
+          
+          <div class="demo-controls" style="display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; align-items: center;">
+            <button class="demo-btn active" onclick="loadPreset('battersea')">Battersea Redevelopment</button>
+            <button class="demo-btn" onclick="loadPreset('olympic')">Olympic Park Phase 2</button>
+            <button class="demo-btn" onclick="loadPreset('wembley')">Wembley Infrastructure</button>
+            <button class="demo-btn" onclick="toggleCustomMode()" id="custom-mode-btn" style="border-color: #ff0055;">Custom Path Planner</button>
+            
+            <div class="search-box" style="display: flex; gap: 8px; align-items: center; background: rgba(255, 255, 255, 0.05); padding: 4px 8px; border-radius: 8px; border: 1px solid rgba(0, 240, 255, 0.3);">
+              <input type="text" id="search-input" placeholder="Postcode or Lat, Lng" style="background: transparent; border: none; color: #fff; padding: 6px; font-size: 0.9rem; outline: none; width: 180px;">
+              <button onclick="searchLocation()" class="demo-btn" style="padding: 6px 12px; margin: 0; background: var(--primary); border-color: var(--accent); font-size: 0.85rem;">Locate</button>
+            </div>
+
+            <span style="flex-grow: 1;"></span>
+
+            <button class="btn-primary" onclick="startMission()" id="launch-btn" style="padding: 10px 20px; font-size: 0.9rem;">Launch Mission</button>
+            <button class="btn-primary" onclick="compileAIVideo()" id="compile-btn" style="padding: 10px 20px; font-size: 0.9rem; background: linear-gradient(135deg, #ff0055 0%, #a2003c 100%); border-color: #ff0055;">Compile AI Video</button>
+            <button class="btn-secondary" onclick="clearMission()" id="clear-btn" style="padding: 10px 20px; font-size: 0.9rem;">Clear Path</button>
+          </div>
+
+          <div class="map-viewport" id="map-viewport">
+            <div class="map-panel" style="position: relative;">
+              <div id="map" style="width: 100%; height: 100%;"></div>
+            </div>
+            
+            <div class="map-panel" id="streetview-container" style="background: #070a12; position: relative; perspective: 600px;">
+              <div id="fpv-map" style="width: 100%; height: 100%; transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); transform-origin: center center; transform: perspective(500px) rotateX(55deg) scale(1.8);"></div>
+              <!-- HUD Overlays -->
+              <div class="hud-crosshair" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 80px; height: 80px; border: 1px dashed rgba(0, 240, 255, 0.4); border-radius: 50%; pointer-events: none; z-index: 10;">
+                <div style="position: absolute; top: 50%; left: 50%; width: 6px; height: 6px; background: #ff0055; border-radius: 50%; transform: translate(-50%, -50%);"></div>
+              </div>
+              <!-- Pitch Ladder -->
+              <div id="hud-pitch" style="position: absolute; top: 30%; left: 30%; right: 30%; bottom: 30%; border-left: 2px solid rgba(0, 240, 255, 0.3); border-right: 2px solid rgba(0, 240, 255, 0.3); pointer-events: none; transition: transform 0.5s ease; display: flex; flex-direction: column; justify-content: space-between; align-items: center; font-family: monospace; font-size: 0.75rem; color: rgba(0, 240, 255, 0.5); z-index: 10;">
+                <div>-- 10 --</div>
+                <div>-- 00 --</div>
+                <div>-- -10 --</div>
+              </div>
+              <div class="hud-corners" id="hud-pov" style="position: absolute; top: 12px; left: 12px; color: #ff0055; font-family: monospace; font-size: 0.75rem; z-index: 1000; pointer-events: none; text-shadow: 0 0 5px rgba(255, 0, 85, 0.5); text-align: left; line-height: 1.4;">
+                FPV CAM: ACTIVE<br>HEADING: 0.0°<br>PITCH: -10.0°
+              </div>
+            </div>
+
+            <div class="status-panel" id="status" style="position: absolute; bottom: 20px; left: 20px; right: auto; z-index: 1000;">
+              SYS STATUS: CALIBRATING<br>
+              MISSION: MANUAL INPUT<br>
+              ALTITUDE: 60m<br>
+              BATTERY: 100%<br>
+              WAYPOINTS: 0 / 0
+            </div>
+          </div>
+
+          <!-- 3D Reconstruction Viewer -->
+          <div class="reconstruction-container" id="reconstruction-container" style="margin-top: 32px; display: none;">
+            <div class="card" style="background: var(--bg-surface); border: 1px solid rgba(0, 240, 255, 0.2); padding: 32px; border-radius: 16px;">
+              <h3 style="margin-bottom: 16px; color: #00f0ff; text-shadow: 0 0 5px rgba(0,240,255,0.3);">Mission Aerial Capture Outputs</h3>
+              
+              <div id="recon-processing" style="text-align: center; padding: 40px 0;">
+                <div class="spinner" style="width: 50px; height: 50px; border: 3px solid rgba(0, 240, 255, 0.1); border-top-color: #00f0ff; border-radius: 50%; animation: spin 1s infinite linear; margin: 0 auto 20px;"></div>
+                <h4 id="recon-status-text" style="font-family: monospace; letter-spacing: 1px;">PROCESSING AERIAL CAPTURE DATA...</h4>
+                <div class="progress-bar-container" style="width: 100%; max-width: 400px; height: 6px; background: rgba(255, 255, 255, 0.05); border-radius: 3px; margin: 20px auto; overflow: hidden; border: 1px solid rgba(0, 240, 255, 0.2);">
+                  <div id="recon-progress-fill" style="width: 0%; height: 100%; background: var(--primary); transition: width 0.3s ease;"></div>
+                </div>
+              </div>
+
+              <div id="recon-viewer" style="display: none; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; align-items: center;">
+                <div class="model-view-3d" style="position: relative; border-radius: 12px; overflow: hidden; border: 1px solid rgba(0, 240, 255, 0.3); height: 350px; background: #070a12; cursor: pointer; perspective: 1000px;" onmousemove="rotate3D(event)" onmouseleave="reset3D()">
+                  <img id="model-img" src="/3d-scan.png" alt="Mission Capture Output" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.1s ease;">
+                  <div id="recon-fpv-feed" style="width: 100%; height: 100%; overflow: hidden; position: absolute; top: 0; left: 0; display: none; perspective: 600px;">
+                    <div id="recon-fpv-map" style="width: 100%; height: 100%; transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); transform-origin: center center; transform: perspective(500px) rotateX(55deg) scale(1.8);"></div>
+                    <div class="hud-crosshair" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 80px; height: 80px; border: 1px dashed rgba(0, 240, 255, 0.4); border-radius: 50%; pointer-events: none; z-index: 10;">
+                      <div style="position: absolute; top: 50%; left: 50%; width: 6px; height: 6px; background: #ff0055; border-radius: 50%; transform: translate(-50%, -50%);"></div>
+                    </div>
+                  </div>
+                  <div class="hud-corners" id="hud-model-overlay" style="position: absolute; top: 12px; left: 12px; color: #00f0ff; font-family: monospace; font-size: 0.75rem; pointer-events: none; text-align: left; line-height: 1.4; z-index: 10;">
+                    SYS: ACTIVE<br>RESOL: CAPTURED VIEWPORT
+                  </div>
+                </div>
+                <div>
+                  <h4 style="font-size: 1.4rem; margin-bottom: 12px;" id="output-title">2D Map Capture Complete</h4>
+                  <p style="color: var(--text-muted); margin-bottom: 20px;" id="output-description">
+                    The satellite map frame corresponding to your flight path has been captured and compiled into a high-resolution PNG image.
+                  </p>
+                  
+                  <div style="display: flex; gap: 12px; margin-bottom: 24px;">
+                    <button class="demo-btn active" id="btn-show-2d" onclick="showOutput('2d')">2D Map Capture</button>
+                    <button class="demo-btn" id="btn-show-3d" onclick="showOutput('3d')">3D Mesh View</button>
+                    <button class="demo-btn" id="btn-show-video" onclick="showOutput('video')">AI Video Drive-Through</button>
+                  </div>
+
+                  <div style="display: flex; gap: 12px;">
+                    <a id="download-link" href="#" download="map-capture.png" class="btn-primary" style="padding: 10px 20px; font-size: 0.9rem;">Download PNG</a>
+                    <button class="btn-secondary" onclick="resetSimulator()" style="padding: 10px 20px; font-size: 0.9rem;">Reset Simulator</button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <footer>
+      <div class="container footer-content">
+        <div class="footer-brand">
+          <h2>SKYBUILD<span class="accent">UK</span></h2>
+          <p>Innovating the intersection of construction and technology.</p>
+        </div>
+        <div class="footer-links">
+          <p>&copy; 2026 SkybuildUK. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      let map;
+      let fpvMap;
+      let reconFpvMap = null;
+      let droneMarker = null;
+      let pathPolyline = null;
+      let waypointMarkers = [];
+      let missionCoords = [];
+      
+      let isCustomMode = false;
+      let isFlying = false;
+      let flightInterval = null;
+      let flightStep = 0;
+      let activePresetKey = 'battersea';
+
+      const presets = {
+        battersea: {
+          name: 'BATTERSEA REDEVELOPMENT',
+          center: [51.4820, -0.1462],
+          coords: [
+            [51.4827, -0.1480],
+            [51.4832, -0.1455],
+            [51.4815, -0.1442],
+            [51.4810, -0.1468]
+          ],
+          alt: '80m'
+        },
+        olympic: {
+          name: 'OLYMPIC PARK PHASE 2',
+          center: [51.5386, -0.0165],
+          coords: [
+            [51.5400, -0.0190],
+            [51.5410, -0.0160],
+            [51.5390, -0.0140],
+            [51.5375, -0.0170]
+          ],
+          alt: '70m'
+        },
+        wembley: {
+          name: 'WEMBLEY INFRASTRUCTURE',
+          center: [51.5560, -0.2796],
+          coords: [
+            [51.5570, -0.2820],
+            [51.5575, -0.2770],
+            [51.5550, -0.2770],
+            [51.5545, -0.2815]
+          ],
+          alt: '90m'
+        }
+      };
+
+      function getHeading(from, to) {
+        const lat1 = from[0] * Math.PI / 180;
+        const lat2 = to[0] * Math.PI / 180;
+        const lon1 = from[1] * Math.PI / 180;
+        const lon2 = to[1] * Math.PI / 180;
+        
+        const dLon = lon2 - lon1;
+        const y = Math.sin(dLon) * Math.cos(lat2);
+        const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLon);
+        let brng = Math.atan2(y, x) * 180 / Math.PI;
+        return (brng + 360) % 360;
+      }
+
+      function getDistanceMeters(c1, c2) {
+        const lat1 = c1[0], lon1 = c1[1];
+        const lat2 = c2[0], lon2 = c2[1];
+        const R = 6371000; // radius of Earth in meters
+        const dLat = (lat2 - lat1) * Math.PI / 180;
+        const dLon = (lon2 - lon1) * Math.PI / 180;
+        const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                  Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                  Math.sin(dLon/2) * Math.sin(dLon/2);
+        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+        return R * c;
+      }
+
+      function interpolatePath(coords, stepMeters = 2) {
+        if (coords.length < 2) return coords;
+        const result = [];
+        for (let i = 0; i < coords.length - 1; i++) {
+          const start = coords[i];
+          const end = coords[i+1];
+          const dist = getDistanceMeters(start, end);
+          const steps = Math.max(1, Math.floor(dist / stepMeters));
+          for (let j = 0; j < steps; j++) {
+            const t = j / steps;
+            const lat = start[0] + (end[0] - start[0]) * t;
+            const lng = start[1] + (end[1] - start[1]) * t;
+            result.push([lat, lng]);
+          }
+        }
+        result.push(coords[coords.length - 1]);
+        return result;
+      }
+
+      // Initialize Map and Street View
+      function initMap() {
+        map = L.map('map', {
+          zoomControl: false,
+          attributionControl: false
+        }).setView(presets.battersea.center, 17);
+
+        // Load Google Hybrid satellite & roadmap tiles
+        L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+          maxZoom: 20
+        }).addTo(map);
+
+        // Load FPV Leaflet Map (tilted FPV drone camera view)
+        fpvMap = L.map('fpv-map', {
+          zoomControl: false,
+          attributionControl: false,
+          dragging: false,
+          touchZoom: false,
+          scrollWheelZoom: false,
+          doubleClickZoom: false,
+          boxZoom: false,
+          keyboard: false
+        }).setView(presets.battersea.center, 18);
+
+        L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+          maxZoom: 20
+        }).addTo(fpvMap);
+
+        // Map Click Listener for Custom Path Mode
+        map.on('click', function(e) {
+          if (!isCustomMode) return;
+          addCustomWaypoint(e.latlng);
+        });
+
+        // Load default preset path
+        loadPreset('battersea');
+      }
+
+      async function searchLocation() {
+        const query = document.getElementById('search-input').value.trim();
+        if (!query) return;
+
+        // Force transition to custom mode so they can begin drawing immediately
+        toggleCustomMode();
+
+        // Check if query matches coordinates format (e.g. 51.501, -0.142)
+        const coordRegex = /^(-?\d+(\.\d+)?)\s*,\s*(-?\d+(\.\d+)?)$/;
+        const match = query.match(coordRegex);
+
+        if (match) {
+          const lat = parseFloat(match[1]);
+          const lng = parseFloat(match[3]);
+          const latlng = L.latLng(lat, lng);
+          map.setView(latlng, 17);
+          addCustomWaypoint(latlng);
+          return;
+        }
+
+        // Geocode via Nominatim API
+        try {
+          updateStatusPanel('SEARCHING...', 'GEOLOCATING ' + query.toUpperCase(), '60m', 0, 0);
+          const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}`);
+          const data = await response.json();
+          
+          if (data && data.length > 0) {
+            const result = data[0];
+            const lat = parseFloat(result.lat);
+            const lng = parseFloat(result.lon);
+            const latlng = L.latLng(lat, lng);
+            map.setView(latlng, 17);
+            addCustomWaypoint(latlng);
+            updateStatusPanel('LOCATED', result.display_name.split(',')[0].toUpperCase(), '60m', 0, 1);
+          } else {
+            alert('Location not found. Please verify the postcode or coordinates.');
+            updateStatusPanel('ERROR', 'LOCATION NOT FOUND', '60m', 0, 0);
+          }
+        } catch (err) {
+          console.error(err);
+          alert('Error resolving location.');
+          updateStatusPanel('ERROR', 'GEOLOCATION FAILED', '60m', 0, 0);
+        }
+      }
+      function loadPreset(key) {
+        if (isFlying) stopFlightSimulation();
+        isCustomMode = false;
+        activePresetKey = key;
+        
+        // Active state formatting for controls
+        document.querySelectorAll('.demo-controls button').forEach(btn => {
+          btn.classList.remove('active');
+        });
+        document.getElementById('custom-mode-btn').style.background = 'rgba(255, 255, 255, 0.05)';
+        
+        // Target active button
+        const eventSourceBtn = window.event ? window.event.target : null;
+        if (eventSourceBtn && eventSourceBtn.tagName === 'BUTTON') {
+          eventSourceBtn.classList.add('active');
+        } else {
+          // Fallback programmatic lookups
+          const btn = Array.from(document.querySelectorAll('.demo-controls button')).find(b => b.getAttribute('onclick') && b.getAttribute('onclick').includes(key));
+          if (btn) btn.classList.add('active');
+        }
+
+        const preset = presets[key];
+        map.setView(preset.center, 17);
+        if (fpvMap) fpvMap.setView(preset.center, 18);
+        
+        clearPathGraphics();
+        
+        missionCoords = [...preset.coords];
+        drawPathGraphics();
+
+        updateStatusPanel('READY', preset.name, preset.alt, 0, missionCoords.length);
+      }
+
+      function toggleCustomMode() {
+        if (isFlying) stopFlightSimulation();
+        isCustomMode = true;
+        activePresetKey = 'custom';
+        
+        document.querySelectorAll('.demo-controls button').forEach(btn => btn.classList.remove('active'));
+        document.getElementById('custom-mode-btn').style.background = 'var(--primary)';
+        
+        clearMission();
+        updateStatusPanel('CUSTOM MODE ACTIVE', 'CLICK ON MAP TO ADD WAYPOINTS', '60m', 0, 0);
+      }
+
+      function addCustomWaypoint(latlng) {
+        missionCoords.push([latlng.lat, latlng.lng]);
+        
+        // Update graphics
+        drawPathGraphics();
+        updateStatusPanel('CUSTOM PATH PLOTTING', 'MANUAL MISSION PLAN', '60m', 0, missionCoords.length);
+      }
+
+      function drawPathGraphics() {
+        clearPathGraphics();
+
+        const wpIcon = L.divIcon({ className: 'custom-wp-icon', iconSize: [10, 10] });
+
+        missionCoords.forEach((coord, idx) => {
+          const marker = L.marker(coord, { icon: wpIcon }).addTo(map);
+          waypointMarkers.push(marker);
+        });
+
+        if (missionCoords.length > 1) {
+          pathPolyline = L.polyline(missionCoords, {
+            color: '#00f0ff',
+            weight: 2,
+            dashArray: '5, 10',
+            opacity: 0.8
+          }).addTo(map);
+        }
+
+        // Add Drone at starting position
+        if (missionCoords.length > 0) {
+          const droneIcon = L.divIcon({ className: 'custom-drone-icon', iconSize: [20, 20] });
+          droneMarker = L.marker(missionCoords[0], { icon: droneIcon }).addTo(map);
+        }
+      }
+
+      function clearPathGraphics() {
+        if (pathPolyline) {
+          map.removeLayer(pathPolyline);
+          pathPolyline = null;
+        }
+        if (droneMarker) {
+          map.removeLayer(droneMarker);
+          droneMarker = null;
+        }
+        waypointMarkers.forEach(m => map.removeLayer(m));
+        waypointMarkers = [];
+      }
+
+      let currentFlightHeading = null;
+
+      function startMission() {
+        if (missionCoords.length === 0) {
+          alert('Please plot at least one waypoint on the map first.');
+          return;
+        }
+        if (isFlying) return;
+
+        isFlying = true;
+        flightStep = 0;
+        currentFlightHeading = null; // Reset heading smooth filter
+        
+        const alt = activePresetKey === 'custom' ? '60m' : presets[activePresetKey].alt;
+        const name = activePresetKey === 'custom' ? 'MANUAL MISSION PLAN' : presets[activePresetKey].name;
+
+        // Reset visited classes
+        waypointMarkers.forEach(marker => {
+          const element = marker.getElement();
+          if (element) element.classList.remove('visited');
+        });
+
+        // Generate dense coordinates every 2 meters for a smooth flight animation
+        const denseCoords = interpolatePath(missionCoords, 2);
+
+        flightInterval = setInterval(() => {
+          if (flightStep >= denseCoords.length) {
+            stopFlightSimulation();
+            updateStatusPanel('MISSION COMPLETED', name, alt, missionCoords.length, missionCoords.length);
+            triggerReconstruction();
+            return;
+          }
+
+          const currentCoord = denseCoords[flightStep];
+          droneMarker.setLatLng(currentCoord);
+          map.panTo(currentCoord);
+
+          // Calculate heading to next waypoint
+          let targetHeading = 0;
+          if (flightStep < denseCoords.length - 1) {
+            const nextCoord = denseCoords[flightStep + 1];
+            targetHeading = getHeading(currentCoord, nextCoord);
+          } else {
+            targetHeading = getHeading(currentCoord, denseCoords[0]);
+          }
+
+          // Smooth heading calculation using moving average with wrap-around guard
+          if (currentFlightHeading === null) {
+            currentFlightHeading = targetHeading;
+          } else {
+            let diff = targetHeading - currentFlightHeading;
+            diff = ((diff + 180) % 360) - 180; // shortest path rotation
+            currentFlightHeading += diff * 0.15; // smooth damping
+          }
+
+          // Animate FPV Leaflet Map (pan & rotate)
+          const fpvMapEl = document.getElementById('fpv-map');
+          
+          if (fpvMap && fpvMapEl) {
+            fpvMap.setView(currentCoord, 18);
+            // 3D tilt + stabilized Z-axis heading rotation (no roll)
+            fpvMapEl.style.transform = `perspective(500px) rotateX(55deg) rotateZ(${-currentFlightHeading}deg) scale(1.8)`;
+          }
+
+          // Update FPV HUD overlay text
+          document.getElementById('hud-pov').innerHTML = `
+            FPV CAM: ACTIVE (STABILIZED)<br>
+            HEADING: ${currentFlightHeading.toFixed(1)}°<br>
+            PITCH: -10.0°
+          `;
+
+          // Mark nearest waypoints as visited
+          waypointMarkers.forEach((marker, idx) => {
+            const wpCoord = missionCoords[idx];
+            if (getDistanceMeters(currentCoord, wpCoord) < 8) {
+              const element = marker.getElement();
+              if (element) element.classList.add('visited');
+            }
+          });
+
+          // Calculate progress percentage
+          const percent = Math.floor((flightStep / denseCoords.length) * 100);
+          updateStatusPanel('FLYING (' + percent + '%)', name, alt, Math.min(missionCoords.length, Math.floor((flightStep / denseCoords.length) * missionCoords.length) + 1), missionCoords.length);
+          
+          flightStep++;
+        }, 80);
+      }
+
+      let captured2DDataUrl = '';
+
+      function triggerReconstruction() {
+        const container = document.getElementById('reconstruction-container');
+        const processing = document.getElementById('recon-processing');
+        const viewer = document.getElementById('recon-viewer');
+        const progressFill = document.getElementById('recon-progress-fill');
+        const statusText = document.getElementById('recon-status-text');
+
+        container.style.display = 'block';
+        processing.style.display = 'block';
+        viewer.style.display = 'none';
+        progressFill.style.width = '0%';
+        
+        container.scrollIntoView({ behavior: 'smooth' });
+
+        const stages = [
+          { threshold: 25, text: 'EXTRACTING SURVEY COORDINATES...' },
+          { threshold: 50, text: 'CAPTURING SAT-VIEW VIEWPORTS...' },
+          { threshold: 75, text: 'COMPILING FLIGHT FRAME BUFFER...' },
+          { threshold: 100, text: 'EXPORTING HIGH-RES IMAGE...' }
+        ];
+
+        let progress = 0;
+        const interval = setInterval(() => {
+          progress += 2;
+          progressFill.style.width = `${progress}%`;
+
+          const currentStage = stages.find(s => progress <= s.threshold);
+          if (currentStage) {
+            statusText.innerText = currentStage.text;
+          }
+
+          if (progress >= 100) {
+            clearInterval(interval);
+            setTimeout(() => {
+              captureMapToPng();
+            }, 600);
+          }
+        }, 60);
+      }
+
+      function captureMapToPng() {
+        const mapElement = document.getElementById('map');
+        
+        // Use html2canvas to capture map content
+        html2canvas(mapElement, {
+          useCORS: true,
+          allowTaint: false,
+          logging: false
+        }).then(canvas => {
+          captured2DDataUrl = canvas.toDataURL('image/png');
+          showOutput('2d');
+        }).catch(err => {
+          console.warn('Map canvas capture tainted or failed due to CORS restriction. Using high-res fallback.', err);
+          // Fallback static maps in case of CORS tile restriction
+          const fallbackMaps = {
+            battersea: '/Background.png',
+            olympic: '/Background.png',
+            wembley: '/Background.png',
+            custom: '/Background.png'
+          };
+          captured2DDataUrl = fallbackMaps[activePresetKey] || '/Background.png';
+          showOutput('2d');
+        });
+      }
+
+      let isCompilingVideo = false;
+
+      function compileAIVideo() {
+        if (missionCoords.length === 0) {
+          alert('Please plot at least one waypoint on the map first.');
+          return;
+        }
+        if (isFlying) stopFlightSimulation();
+        
+        isCompilingVideo = true;
+
+        const container = document.getElementById('reconstruction-container');
+        const processing = document.getElementById('recon-processing');
+        const viewer = document.getElementById('recon-viewer');
+        const progressFill = document.getElementById('recon-progress-fill');
+        const statusText = document.getElementById('recon-status-text');
+
+        container.style.display = 'block';
+        processing.style.display = 'block';
+        viewer.style.display = 'none';
+        progressFill.style.width = '0%';
+        
+        container.scrollIntoView({ behavior: 'smooth' });
+
+        const stages = [
+          { threshold: 20, text: 'AI VIDEO PIPELINE INITIALIZING...' },
+          { threshold: 45, text: 'RESOLVING STREET LEVEL COORDINATE NETWORKS...' },
+          { threshold: 70, text: 'MAPPING FIRST-PERSON PATH TO CAMERA GRID...' },
+          { threshold: 90, text: 'SYNTHESIZING COHERENT RENDER BUFFERS...' },
+          { threshold: 100, text: 'COMPILING MP4 FIRST-PERSON FEED...' }
+        ];
+
+        let progress = 0;
+        const interval = setInterval(() => {
+          progress += 2;
+          progressFill.style.width = `${progress}%`;
+
+          const currentStage = stages.find(s => progress <= s.threshold);
+          if (currentStage) {
+            statusText.innerText = currentStage.text;
+          }
+
+          if (progress >= 100) {
+            clearInterval(interval);
+            setTimeout(() => {
+              // Generate map PNG first for the 2D tab
+              html2canvas(document.getElementById('map'), {
+                useCORS: true,
+                allowTaint: false,
+                logging: false
+              }).then(canvas => {
+                captured2DDataUrl = canvas.toDataURL('image/png');
+                showOutput('video');
+              }).catch(() => {
+                captured2DDataUrl = '/Background.png';
+                showOutput('video');
+              });
+            }, 600);
+          }
+        }, 60);
+      }
+
+      let reconPano = null;
+      let videoInterval = null;
+
+      function showOutput(type) {
+        const img = document.getElementById('model-img');
+        const fpvContainer = document.getElementById('recon-fpv-feed');
+        const downloadLink = document.getElementById('download-link');
+        const title = document.getElementById('output-title');
+        const description = document.getElementById('output-description');
+
+        // Reset active tab button styles
+        document.getElementById('btn-show-2d').classList.remove('active');
+        document.getElementById('btn-show-3d').classList.remove('active');
+        document.getElementById('btn-show-video').classList.remove('active');
+
+        // Clear any playing video loop
+        clearInterval(videoInterval);
+        fpvContainer.style.display = 'none';
+        img.style.display = 'block';
+
+        const fallback3DMaps = {
+          battersea: '/battersea_3d.png',
+          olympic: '/olympic_3d.png',
+          wembley: '/wembley_3d.png',
+          custom: '/3d-scan.png'
+        };
+
+        if (type === '2d') {
+          document.getElementById('btn-show-2d').classList.add('active');
+          img.src = captured2DDataUrl;
+          downloadLink.href = captured2DDataUrl;
+          downloadLink.download = `aerial-map-${activePresetKey}.png`;
+          downloadLink.innerText = 'Download PNG';
+          title.innerText = '2D Map Capture Complete';
+          description.innerText = 'The satellite map frame corresponding to your flight path has been captured and compiled into a high-resolution PNG image.';
+          document.getElementById('hud-model-overlay').innerHTML = `SYS: ACTIVE<br>RESOL: CAPTURED VIEWPORT`;
+        } else if (type === '3d') {
+          document.getElementById('btn-show-3d').classList.add('active');
+          const threeDUrl = fallback3DMaps[activePresetKey] || '/3d-scan.png';
+          img.src = threeDUrl;
+          downloadLink.href = threeDUrl;
+          downloadLink.download = `photogrammetry-mesh-${activePresetKey}.png`;
+          downloadLink.innerText = 'Download 3D Preview';
+          title.innerText = '3D Mesh View Output';
+          description.innerText = 'A simulated photogrammetry mesh reconstruction based on the selected waypoint geometry and perimeter mapping path.';
+          document.getElementById('hud-model-overlay').innerHTML = `SYS: ACTIVE<br>RESOL: 1.2M PTS`;
+        } else if (type === 'video') {
+          document.getElementById('btn-show-video').classList.add('active');
+          img.style.display = 'none';
+          fpvContainer.style.display = 'block';
+          
+          title.innerText = 'AI Video Drive-Through Complete';
+          description.innerText = 'Google Satellite imagery and flight coordinates resolved along your custom flight path have been compiled into a high-speed vehicle drive-through simulation.';
+          
+          // Instantiate Leaflet Map for reconstruction FPV preview if not created
+          if (!reconFpvMap) {
+            reconFpvMap = L.map('recon-fpv-map', {
+              zoomControl: false,
+              attributionControl: false,
+              dragging: false,
+              touchZoom: false,
+              scrollWheelZoom: false,
+              doubleClickZoom: false,
+              boxZoom: false,
+              keyboard: false
+            }).setView(missionCoords[0], 18);
+
+            L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+              maxZoom: 20
+            }).addTo(reconFpvMap);
+          } else {
+            // Update center
+            reconFpvMap.setView(missionCoords[0], 18);
+          }
+
+          // Cycle map FPV representation to represent high-speed video drive-through
+          let videoIndex = 0;
+          const reconMapEl = document.getElementById('recon-fpv-map');
+          const denseReconCoords = interpolatePath(missionCoords, 0.5); // Granular 0.5-meter intervals for extreme smoothness
+          let currentReconHeading = null;
+
+          videoInterval = setInterval(() => {
+            if (denseReconCoords.length === 0) return;
+            const coord = denseReconCoords[videoIndex % denseReconCoords.length];
+            
+            let targetHeading = 0;
+            if (videoIndex < denseReconCoords.length - 1) {
+              targetHeading = getHeading(coord, denseReconCoords[videoIndex + 1]);
+            } else {
+              targetHeading = getHeading(coord, denseReconCoords[0]);
+            }
+
+            if (currentReconHeading === null) {
+              currentReconHeading = targetHeading;
+            } else {
+              let diff = targetHeading - currentReconHeading;
+              diff = ((diff + 180) % 360) - 180;
+              currentReconHeading += diff * 0.15; // smooth damping
+            }
+
+            if (reconFpvMap && reconMapEl) {
+              reconFpvMap.setView(coord, 18);
+              reconMapEl.style.transform = `perspective(500px) rotateX(55deg) rotateZ(${-currentReconHeading}deg) scale(1.8)`;
+            }
+
+            document.getElementById('hud-model-overlay').innerHTML = `
+              AI VIDEO GEN v1.0<br>
+              FRAME: ${videoIndex + 1}<br>
+              HEADING: ${currentReconHeading.toFixed(1)}°<br>
+              STATUS: PLAYING (0.5m SPLAT)
+            `;
+            videoIndex++;
+          }, 120);
+
+          // Use the captured map PNG as the video download payload for demo convenience
+          downloadLink.href = captured2DDataUrl;
+          downloadLink.download = `aerial-video-manifest-${activePresetKey}.png`;
+          downloadLink.innerText = 'Download Flight Manifest';
+        }
+
+        // Hide processing, show viewer
+        document.getElementById('recon-processing').style.display = 'none';
+        document.getElementById('recon-viewer').style.display = 'grid';
+      }
+
+      // 3D Tilt Effect on mousemove
+      function rotate3D(event) {
+        const card = event.currentTarget;
+        const img = card.querySelector('#model-img');
+        const rect = card.getBoundingClientRect();
+        
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+        
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        
+        const rotateY = ((x - centerX) / centerX) * 12; // max 12deg
+        const rotateX = -((y - centerY) / centerY) * 12;
+
+        img.style.transform = `scale(1.05) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      }
+
+      function reset3D() {
+        const img = document.getElementById('model-img');
+        img.style.transform = 'scale(1) rotateX(0deg) rotateY(0deg)';
+      }
+
+      function resetSimulator() {
+        clearInterval(videoInterval);
+        document.getElementById('reconstruction-container').style.display = 'none';
+        clearMission();
+        loadPreset('battersea');
+      }
+
+      function stopFlightSimulation() {
+        isFlying = false;
+        clearInterval(flightInterval);
+      }
+
+      function clearMission() {
+        stopFlightSimulation();
+        clearPathGraphics();
+        missionCoords = [];
+        updateStatusPanel('CLEARED', 'MANUAL MISSION PLAN', '60m', 0, 0);
+      }
+
+      function updateStatusPanel(status, missionName, alt, currentWp, totalWps) {
+        const statusPanel = document.getElementById('status');
+        const battery = isFlying ? Math.max(8, 98 - flightStep * 3) : 100;
+        statusPanel.innerHTML = `
+          SYS STATUS: ${status}<br>
+          MISSION: ${missionName}<br>
+          ALTITUDE: ${alt}<br>
+          BATTERY: ${battery}%<br>
+          WAYPOINTS: ${currentWp} / ${totalWps}
+        `;
+      }
+
+      // Initialize map on window load
+      window.onload = initMap;
+    </script>
+  </body>
+</html>
