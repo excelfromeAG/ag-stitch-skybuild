@@ -1,0 +1,2124 @@
+{
+  "project": "Cygnet Foundation & Steel Frame Works (JCC26-240)",
+  "timeline": {
+    "total_days": 47,
+    "seconds_per_day": 2.0,
+    "fps": 24,
+    "frames_per_day": 48,
+    "total_frames": 2256,
+    "total_duration_sec": 94.0
+  },
+  "metrics": {
+    "steel_total_tonnes": 106.4,
+    "cut_made_ground_m3": 1137.663,
+    "cut_breccia_m3": 1751.362,
+    "total_bulk_cut_m3": 2889.025,
+    "fill_volume_m3": 797.011,
+    "net_cut_minus_fill_m3": 2092.014,
+    "sewer_trench_m3": 1068.795,
+    "concrete_cad_m3": 114.523,
+    "concrete_boq_m3": 117.9
+  },
+  "phases": [
+    {
+      "wbs": "1a",
+      "type": "Phase",
+      "name": "Phase 1a: Site Prep & Redundant Sewer Removal",
+      "predecessors": "-",
+      "lag_days": 0.0,
+      "start_day": 1,
+      "duration_days": 3.0,
+      "end_day": 3,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Multi-Trade / Substructure Gang",
+      "labour_cost_gbp": 1168.0
+    },
+    {
+      "wbs": "1b",
+      "type": "Phase",
+      "name": "Phase 1b: Pad & Strip Excavation + Blinding",
+      "predecessors": "1a (SS+2d)",
+      "lag_days": 0.0,
+      "start_day": 3,
+      "duration_days": 5.0,
+      "end_day": 7,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Excavation & Groundworks Gang",
+      "labour_cost_gbp": 2768.0
+    },
+    {
+      "wbs": "2.0",
+      "type": "Phase",
+      "name": "Phase 2: Vertical Edge Formwork (~350 m\u00b2 Shutters)",
+      "predecessors": "1b (SS+2d)",
+      "lag_days": 0.0,
+      "start_day": 5,
+      "duration_days": 7.0,
+      "end_day": 11,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Formwork & Joinery Gang",
+      "labour_cost_gbp": 3760.0
+    },
+    {
+      "wbs": "3.0",
+      "type": "Phase",
+      "name": "Phase 3: Mesh Reinforcement (~450 m\u00b2 A393 Fabric)",
+      "predecessors": "2 (SS+2d)",
+      "lag_days": 0.0,
+      "start_day": 7,
+      "duration_days": 7.0,
+      "end_day": 13,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Steel Fixing Gang",
+      "labour_cost_gbp": 4568.0
+    },
+    {
+      "wbs": "4a",
+      "type": "Phase",
+      "name": "Phase 4a: Concrete Pouring (RC28/35, ~118 m\u00b3 Total)",
+      "predecessors": "3 (SS+3d)",
+      "lag_days": 0.0,
+      "start_day": 10,
+      "duration_days": 6.0,
+      "end_day": 15,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Concrete Pouring Gang",
+      "labour_cost_gbp": 3600.0
+    },
+    {
+      "wbs": "4b",
+      "type": "Phase",
+      "name": "Phase 4b: Concrete Curing & Formwork Stripping",
+      "predecessors": "4a (SS+2d)",
+      "lag_days": 0.0,
+      "start_day": 12,
+      "duration_days": 6.0,
+      "end_day": 17,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Curing & Strike Gang",
+      "labour_cost_gbp": 2048.0
+    },
+    {
+      "wbs": "5.0",
+      "type": "Phase",
+      "name": "Phase 5: Substructure Masonry (Class B Outer Leaf, 7.3 N/mm\u00b2 Inner Blocks) to DPC & Beam-and-Block Readiness",
+      "predecessors": "4b (SS+3d)",
+      "lag_days": 0.0,
+      "start_day": 15,
+      "duration_days": 11.0,
+      "end_day": 25,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Masonry & Brickwork Gang",
+      "labour_cost_gbp": 5128.0
+    },
+    {
+      "wbs": "6.0",
+      "type": "Phase",
+      "name": "Phase 6: Structural Steel Frame Erection (106.4 t Gross / 118 Bases)",
+      "predecessors": "5 (FS)",
+      "lag_days": 0.0,
+      "start_day": 26,
+      "duration_days": 11.0,
+      "end_day": 36,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Steel Erection & Crane Gang",
+      "labour_cost_gbp": 12288.0
+    },
+    {
+      "wbs": "7.0",
+      "type": "Phase",
+      "name": "Phase 7: Unpropped Composite Metal Decking (1,880 m\u00b2 & Edge Trims)",
+      "predecessors": "6.2 (SS+5d)",
+      "lag_days": 0.0,
+      "start_day": 33,
+      "duration_days": 7.0,
+      "end_day": 39,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Composite Metal Decking Gang",
+      "labour_cost_gbp": 4880.0
+    },
+    {
+      "wbs": "8.0",
+      "type": "Phase",
+      "name": "Phase 8: Drawn-Arc Shear Connectors (4,750 No. Studs & Testing)",
+      "predecessors": "7 (SS+3d)",
+      "lag_days": 0.0,
+      "start_day": 36,
+      "duration_days": 7.0,
+      "end_day": 42,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Stud Welding & Testing Gang",
+      "labour_cost_gbp": 4768.0
+    },
+    {
+      "wbs": "9.0",
+      "type": "Phase",
+      "name": "Phase 9: Thin-Film Intumescent Coating (3,395 m\u00b2 / 60-min Rating) & Handover",
+      "predecessors": "8 (SS+2d)",
+      "lag_days": 0.0,
+      "start_day": 38,
+      "duration_days": 10.0,
+      "end_day": 47,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Fire Protection & Coating Gang",
+      "labour_cost_gbp": 5456.0
+    }
+  ],
+  "tasks": [
+    {
+      "wbs": "1a.1",
+      "type": "Subtask",
+      "name": "Site clearance, setting out & perimeter safety hoarding",
+      "predecessors": "-",
+      "lag_days": 0.0,
+      "start_day": 1,
+      "duration_days": 1.0,
+      "end_day": 1,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Gareth Evans, Liam O'Connor",
+      "labour_cost_gbp": 544.0
+    },
+    {
+      "wbs": "1a.2",
+      "type": "Subtask",
+      "name": "Underground utility CAT scan & service mark-out",
+      "predecessors": "1a.1",
+      "lag_days": 0.0,
+      "start_day": 2,
+      "duration_days": 1.0,
+      "end_day": 2,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Gareth Evans",
+      "labour_cost_gbp": 336.0
+    },
+    {
+      "wbs": "1a.3",
+      "type": "Subtask",
+      "name": "Redundant sewer isolation, removal & initial cut/fill grading",
+      "predecessors": "1a.2",
+      "lag_days": 0.0,
+      "start_day": 3,
+      "duration_days": 1.0,
+      "end_day": 3,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Callum Murphy",
+      "labour_cost_gbp": 288.0
+    },
+    {
+      "wbs": "1b.1",
+      "type": "Subtask",
+      "name": "Bulk & trench excavation for P1 (58), P2 (18), P3 (40) & Special Pads (<=1.2m)",
+      "predecessors": "1a.2",
+      "lag_days": 0.0,
+      "start_day": 3,
+      "duration_days": 3.0,
+      "end_day": 5,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Ryan Cooper, Liam O'Connor",
+      "labour_cost_gbp": 1488.0
+    },
+    {
+      "wbs": "1b.2",
+      "type": "Subtask",
+      "name": "Deep excavation for Core Base H & 600x300mm strip footings to dense sand",
+      "predecessors": "1b.1 (SS+1d)",
+      "lag_days": 0.0,
+      "start_day": 4,
+      "duration_days": 3.0,
+      "end_day": 6,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Callum Murphy",
+      "labour_cost_gbp": 864.0
+    },
+    {
+      "wbs": "1b.3",
+      "type": "Subtask",
+      "name": "Formation inspection & concrete blinding layer (reconciled: 100mm min per Sec 3033 vs 50mm DR-S-2101)",
+      "predecessors": "1b.1, 1b.2",
+      "lag_days": 0.0,
+      "start_day": 6,
+      "duration_days": 2.0,
+      "end_day": 7,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Liam O'Connor",
+      "labour_cost_gbp": 416.0
+    },
+    {
+      "wbs": "2.1",
+      "type": "Subtask",
+      "name": "Fabricate & erect vertical edge shutters for P1 & P2 pads",
+      "predecessors": "1b.1",
+      "lag_days": 0.0,
+      "start_day": 5,
+      "duration_days": 3.0,
+      "end_day": 7,
+      "total_float_days": 1.0,
+      "critical": false,
+      "assigned_personnel": "Jack Davies",
+      "labour_cost_gbp": 816.0
+    },
+    {
+      "wbs": "2.2",
+      "type": "Subtask",
+      "name": "Erect formwork for P3 pads, Special Pads & Core Base H",
+      "predecessors": "1b.3 (SS+1d)",
+      "lag_days": 0.0,
+      "start_day": 7,
+      "duration_days": 4.0,
+      "end_day": 10,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Sam Ward, Connor Smith",
+      "labour_cost_gbp": 1856.0
+    },
+    {
+      "wbs": "2.3",
+      "type": "Subtask",
+      "name": "Install 600x300mm strip footing edge boards, kickers & release agent",
+      "predecessors": "2.1",
+      "lag_days": 0.0,
+      "start_day": 8,
+      "duration_days": 4.0,
+      "end_day": 11,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Jack Davies",
+      "labour_cost_gbp": 1088.0
+    },
+    {
+      "wbs": "3.1",
+      "type": "Subtask",
+      "name": "Cut, bend & schedule A393 mesh sheets and concrete cover spacers",
+      "predecessors": "2.1 (SS+1d)",
+      "lag_days": 0.0,
+      "start_day": 6,
+      "duration_days": 2.0,
+      "end_day": 7,
+      "total_float_days": 1.0,
+      "critical": false,
+      "assigned_personnel": "Sean Ryan",
+      "labour_cost_gbp": 528.0
+    },
+    {
+      "wbs": "3.2",
+      "type": "Subtask",
+      "name": "Fix 2-layer A393 reinforcement cages in P1, P2, P3, Special & Core Base H",
+      "predecessors": "2.2 (SS+1d)",
+      "lag_days": 0.0,
+      "start_day": 8,
+      "duration_days": 5.0,
+      "end_day": 12,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Sean Ryan, Luke Perry",
+      "labour_cost_gbp": 2280.0
+    },
+    {
+      "wbs": "3.3",
+      "type": "Subtask",
+      "name": "Place 1-layer A393 mesh in strip footings & pre-pour structural sign-off",
+      "predecessors": "2.3 (SS+1d)",
+      "lag_days": 0.0,
+      "start_day": 10,
+      "duration_days": 4.0,
+      "end_day": 13,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "David Clarke",
+      "labour_cost_gbp": 1760.0
+    },
+    {
+      "wbs": "4a.1",
+      "type": "Subtask",
+      "name": "Pour RC28/35 concrete for P1 (26.1 m\u00b3) & P2 (12.7 m\u00b3) pads + poker vibration",
+      "predecessors": "3.2 (SS+2d)",
+      "lag_days": 0.0,
+      "start_day": 10,
+      "duration_days": 2.0,
+      "end_day": 11,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Mark Hughes, Liam O'Connor",
+      "labour_cost_gbp": 912.0
+    },
+    {
+      "wbs": "4a.2",
+      "type": "Subtask",
+      "name": "Pour RC28/35 concrete for P3 (40.5 m\u00b3), Special Pads (17.6 m\u00b3) & Core H (8.7 m\u00b3)",
+      "predecessors": "4a.1",
+      "lag_days": 0.0,
+      "start_day": 12,
+      "duration_days": 3.0,
+      "end_day": 14,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Mark Hughes, Connor Smith",
+      "labour_cost_gbp": 1320.0
+    },
+    {
+      "wbs": "4a.3",
+      "type": "Subtask",
+      "name": "Pour strip footings (~12.3 m\u00b3) & trench mass fill concrete",
+      "predecessors": "3.3 (SS+3d)",
+      "lag_days": 0.0,
+      "start_day": 13,
+      "duration_days": 3.0,
+      "end_day": 15,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Ben Foster, Liam O'Connor",
+      "labour_cost_gbp": 1368.0
+    },
+    {
+      "wbs": "4b.1",
+      "type": "Subtask",
+      "name": "48-hour polythene sheet curing & concrete cube compression testing",
+      "predecessors": "4a.1",
+      "lag_days": 0.0,
+      "start_day": 12,
+      "duration_days": 4.0,
+      "end_day": 15,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Alan Miller",
+      "labour_cost_gbp": 1216.0
+    },
+    {
+      "wbs": "4b.2",
+      "type": "Subtask",
+      "name": "Strip vertical edge shutters, clean formwork & backfill around pads",
+      "predecessors": "4b.1 (SS+2d)",
+      "lag_days": 0.0,
+      "start_day": 14,
+      "duration_days": 4.0,
+      "end_day": 17,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Owen Brooks",
+      "labour_cost_gbp": 832.0
+    },
+    {
+      "wbs": "5.1",
+      "type": "Subtask",
+      "name": "Set out brickwork/blockwork courses on cured strip footings & 1:3 mortar batching",
+      "predecessors": "4b.2 (SS+1d)",
+      "lag_days": 0.0,
+      "start_day": 15,
+      "duration_days": 2.0,
+      "end_day": 16,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Terry Walker",
+      "labour_cost_gbp": 560.0
+    },
+    {
+      "wbs": "5.2",
+      "type": "Subtask",
+      "name": "Lay Class B brick outer leaf (115 m\u00b2) & 7.3 N/mm\u00b2 dense block inner leaf with BS 1243 wall ties",
+      "predecessors": "5.1",
+      "lag_days": 0.0,
+      "start_day": 17,
+      "duration_days": 7.0,
+      "end_day": 23,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Terry Walker, Connor Smith",
+      "labour_cost_gbp": 3304.0
+    },
+    {
+      "wbs": "5.3",
+      "type": "Subtask",
+      "name": "1:8 mass cavity fill to -150mm GL, 2000g Visqueen DPM lap to DPC, telescopic vents & QA handover sign-off",
+      "predecessors": "5.2",
+      "lag_days": 0.0,
+      "start_day": 24,
+      "duration_days": 2.0,
+      "end_day": 25,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Connor Smith, David Clarke",
+      "labour_cost_gbp": 1264.0
+    },
+    {
+      "wbs": "6.1",
+      "type": "Subtask",
+      "name": "3D holding bolt total station survey, grid audit (118 bases) & 50t mobile crane mobilisation",
+      "predecessors": "5.3",
+      "lag_days": 0.0,
+      "start_day": 26,
+      "duration_days": 2.0,
+      "end_day": 27,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Gareth Evans, Darren Briggs",
+      "labour_cost_gbp": 1376.0
+    },
+    {
+      "wbs": "6.2",
+      "type": "Subtask",
+      "name": "Erect S355 primary columns (28.5 t) & primary floor/roof beams (46.2 t) across 118 pad bases",
+      "predecessors": "6.1",
+      "lag_days": 0.0,
+      "start_day": 28,
+      "duration_days": 7.0,
+      "end_day": 34,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Wayne Miller, Darren Briggs, Craig Taylor",
+      "labour_cost_gbp": 6496.0
+    },
+    {
+      "wbs": "6.3",
+      "type": "Subtask",
+      "name": "Erect pitched roof Pratt trusses (8.8 t), purlins & vertical/planar stability bracing (4.0 t)",
+      "predecessors": "6.2 (SS+3d)",
+      "lag_days": 0.0,
+      "start_day": 31,
+      "duration_days": 5.0,
+      "end_day": 35,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Scott Reid, Adam Walsh",
+      "labour_cost_gbp": 2880.0
+    },
+    {
+      "wbs": "6.4",
+      "type": "Subtask",
+      "name": "High-strength non-shrink column baseplate grouting (118 No.) & bolt torque QA audit",
+      "predecessors": "6.3 (SS+3d)",
+      "lag_days": 0.0,
+      "start_day": 34,
+      "duration_days": 3.0,
+      "end_day": 36,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Liam O'Connor, Alan Miller",
+      "labour_cost_gbp": 1536.0
+    },
+    {
+      "wbs": "7.1",
+      "type": "Subtask",
+      "name": "Hoisting, distribution & laying of 0.9/1.2mm trapezoidal profiled metal decking (1,880 m\u00b2)",
+      "predecessors": "6.2 (SS+5d)",
+      "lag_days": 0.0,
+      "start_day": 33,
+      "duration_days": 5.0,
+      "end_day": 37,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Kieran Ross, Connor Smith",
+      "labour_cost_gbp": 2240.0
+    },
+    {
+      "wbs": "7.2",
+      "type": "Subtask",
+      "name": "Install galvanised edge trims (620 m), restraint flashings & M&E service core penetrations",
+      "predecessors": "7.1 (SS+2d)",
+      "lag_days": 0.0,
+      "start_day": 35,
+      "duration_days": 5.0,
+      "end_day": 39,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Jake Morris, Craig Taylor",
+      "labour_cost_gbp": 2640.0
+    },
+    {
+      "wbs": "8.1",
+      "type": "Subtask",
+      "name": "Drawn-arc through-deck welding of 19\u00d795mm LAW headed shear studs @ 300mm ctrs (4,750 No.)",
+      "predecessors": "7.1 (SS+3d)",
+      "lag_days": 0.0,
+      "start_day": 36,
+      "duration_days": 5.0,
+      "end_day": 40,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Brett Adams, Luke Perry",
+      "labour_cost_gbp": 2400.0
+    },
+    {
+      "wbs": "8.2",
+      "type": "Subtask",
+      "name": "Non-destructive 15\u00b0 bend testing (95 No.), stud ring testing & composite deck pre-pour sign-off",
+      "predecessors": "8.1 (SS+3d)",
+      "lag_days": 0.0,
+      "start_day": 39,
+      "duration_days": 4.0,
+      "end_day": 42,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Dean Shaw, Alan Miller",
+      "labour_cost_gbp": 2368.0
+    },
+    {
+      "wbs": "9.1",
+      "type": "Subtask",
+      "name": "Steel surface prep, solvent wipe, Sa 2.5 blast inspection & 80\u00b5m zinc phosphate touch-up",
+      "predecessors": "8.1 (SS+2d)",
+      "lag_days": 0.0,
+      "start_day": 38,
+      "duration_days": 3.0,
+      "end_day": 40,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Nathan Cole, Neil Henderson",
+      "labour_cost_gbp": 1488.0
+    },
+    {
+      "wbs": "9.2",
+      "type": "Subtask",
+      "name": "Airless spray application of thin-film intumescent coating (3,395 m\u00b2 to 60-minute fire rating)",
+      "predecessors": "9.1",
+      "lag_days": 0.0,
+      "start_day": 41,
+      "duration_days": 5.0,
+      "end_day": 45,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Nathan Cole, Neil Henderson",
+      "labour_cost_gbp": 2480.0
+    },
+    {
+      "wbs": "9.3",
+      "type": "Subtask",
+      "name": "Digital magnetic DFT gauge survey, ASFP Yellow Book compliance audit & superstructure handover",
+      "predecessors": "9.2",
+      "lag_days": 0.0,
+      "start_day": 46,
+      "duration_days": 2.0,
+      "end_day": 47,
+      "total_float_days": 0.0,
+      "critical": true,
+      "assigned_personnel": "Alan Miller, David Clarke",
+      "labour_cost_gbp": 1488.0
+    }
+  ],
+  "days": [
+    {
+      "day": 1,
+      "start_frame": 0,
+      "end_frame": 47,
+      "active_phases": [
+        {
+          "wbs": "1a",
+          "name": "Phase 1a: Site Prep & Redundant Sewer Removal"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "1a.1",
+          "name": "Site clearance, setting out & perimeter safety hoarding",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 0.0,
+      "cut_breccia_m3": 0.0,
+      "fill_placed_m3": 0.0,
+      "concrete_poured_m3": 0.0,
+      "steel_erected_t": 0.0
+    },
+    {
+      "day": 2,
+      "start_frame": 48,
+      "end_frame": 95,
+      "active_phases": [
+        {
+          "wbs": "1a",
+          "name": "Phase 1a: Site Prep & Redundant Sewer Removal"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "1a.2",
+          "name": "Underground utility CAT scan & service mark-out",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 0.0,
+      "cut_breccia_m3": 0.0,
+      "fill_placed_m3": 0.0,
+      "concrete_poured_m3": 0.0,
+      "steel_erected_t": 0.0
+    },
+    {
+      "day": 3,
+      "start_frame": 96,
+      "end_frame": 143,
+      "active_phases": [
+        {
+          "wbs": "1a",
+          "name": "Phase 1a: Site Prep & Redundant Sewer Removal"
+        },
+        {
+          "wbs": "1b",
+          "name": "Phase 1b: Pad & Strip Excavation + Blinding"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "1a.3",
+          "name": "Redundant sewer isolation, removal & initial cut/fill grading",
+          "critical": true
+        },
+        {
+          "wbs": "1b.1",
+          "name": "Bulk & trench excavation for P1 (58), P2 (18), P3 (40) & Special Pads (<=1.2m)",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 625.7,
+      "cut_breccia_m3": 175.1,
+      "fill_placed_m3": 119.6,
+      "concrete_poured_m3": 0.0,
+      "steel_erected_t": 0.0
+    },
+    {
+      "day": 4,
+      "start_frame": 144,
+      "end_frame": 191,
+      "active_phases": [
+        {
+          "wbs": "1b",
+          "name": "Phase 1b: Pad & Strip Excavation + Blinding"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "1b.1",
+          "name": "Bulk & trench excavation for P1 (58), P2 (18), P3 (40) & Special Pads (<=1.2m)",
+          "critical": true
+        },
+        {
+          "wbs": "1b.2",
+          "name": "Deep excavation for Core Base H & 600x300mm strip footings to dense sand",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 788.1,
+      "fill_placed_m3": 398.5,
+      "concrete_poured_m3": 0.0,
+      "steel_erected_t": 0.0
+    },
+    {
+      "day": 5,
+      "start_frame": 192,
+      "end_frame": 239,
+      "active_phases": [
+        {
+          "wbs": "1b",
+          "name": "Phase 1b: Pad & Strip Excavation + Blinding"
+        },
+        {
+          "wbs": "2.0",
+          "name": "Phase 2: Vertical Edge Formwork (~350 m\u00b2 Shutters)"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "1b.1",
+          "name": "Bulk & trench excavation for P1 (58), P2 (18), P3 (40) & Special Pads (<=1.2m)",
+          "critical": true
+        },
+        {
+          "wbs": "1b.2",
+          "name": "Deep excavation for Core Base H & 600x300mm strip footings to dense sand",
+          "critical": true
+        },
+        {
+          "wbs": "2.1",
+          "name": "Fabricate & erect vertical edge shutters for P1 & P2 pads",
+          "critical": false
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1488.7,
+      "fill_placed_m3": 677.5,
+      "concrete_poured_m3": 0.0,
+      "steel_erected_t": 0.0
+    },
+    {
+      "day": 6,
+      "start_frame": 240,
+      "end_frame": 287,
+      "active_phases": [
+        {
+          "wbs": "1b",
+          "name": "Phase 1b: Pad & Strip Excavation + Blinding"
+        },
+        {
+          "wbs": "2.0",
+          "name": "Phase 2: Vertical Edge Formwork (~350 m\u00b2 Shutters)"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "1b.2",
+          "name": "Deep excavation for Core Base H & 600x300mm strip footings to dense sand",
+          "critical": true
+        },
+        {
+          "wbs": "1b.3",
+          "name": "Formation inspection & concrete blinding layer (reconciled: 100mm min per Sec 3033 vs 50mm DR-S-2101)",
+          "critical": true
+        },
+        {
+          "wbs": "2.1",
+          "name": "Fabricate & erect vertical edge shutters for P1 & P2 pads",
+          "critical": false
+        },
+        {
+          "wbs": "3.1",
+          "name": "Cut, bend & schedule A393 mesh sheets and concrete cover spacers",
+          "critical": false
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 0.0,
+      "steel_erected_t": 0.0
+    },
+    {
+      "day": 7,
+      "start_frame": 288,
+      "end_frame": 335,
+      "active_phases": [
+        {
+          "wbs": "1b",
+          "name": "Phase 1b: Pad & Strip Excavation + Blinding"
+        },
+        {
+          "wbs": "2.0",
+          "name": "Phase 2: Vertical Edge Formwork (~350 m\u00b2 Shutters)"
+        },
+        {
+          "wbs": "3.0",
+          "name": "Phase 3: Mesh Reinforcement (~450 m\u00b2 A393 Fabric)"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "1b.3",
+          "name": "Formation inspection & concrete blinding layer (reconciled: 100mm min per Sec 3033 vs 50mm DR-S-2101)",
+          "critical": true
+        },
+        {
+          "wbs": "2.1",
+          "name": "Fabricate & erect vertical edge shutters for P1 & P2 pads",
+          "critical": false
+        },
+        {
+          "wbs": "2.2",
+          "name": "Erect formwork for P3 pads, Special Pads & Core Base H",
+          "critical": true
+        },
+        {
+          "wbs": "3.1",
+          "name": "Cut, bend & schedule A393 mesh sheets and concrete cover spacers",
+          "critical": false
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 0.0,
+      "steel_erected_t": 0.0
+    },
+    {
+      "day": 8,
+      "start_frame": 336,
+      "end_frame": 383,
+      "active_phases": [
+        {
+          "wbs": "2.0",
+          "name": "Phase 2: Vertical Edge Formwork (~350 m\u00b2 Shutters)"
+        },
+        {
+          "wbs": "3.0",
+          "name": "Phase 3: Mesh Reinforcement (~450 m\u00b2 A393 Fabric)"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "2.2",
+          "name": "Erect formwork for P3 pads, Special Pads & Core Base H",
+          "critical": true
+        },
+        {
+          "wbs": "2.3",
+          "name": "Install 600x300mm strip footing edge boards, kickers & release agent",
+          "critical": true
+        },
+        {
+          "wbs": "3.2",
+          "name": "Fix 2-layer A393 reinforcement cages in P1, P2, P3, Special & Core Base H",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 0.0,
+      "steel_erected_t": 0.0
+    },
+    {
+      "day": 9,
+      "start_frame": 384,
+      "end_frame": 431,
+      "active_phases": [
+        {
+          "wbs": "2.0",
+          "name": "Phase 2: Vertical Edge Formwork (~350 m\u00b2 Shutters)"
+        },
+        {
+          "wbs": "3.0",
+          "name": "Phase 3: Mesh Reinforcement (~450 m\u00b2 A393 Fabric)"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "2.2",
+          "name": "Erect formwork for P3 pads, Special Pads & Core Base H",
+          "critical": true
+        },
+        {
+          "wbs": "2.3",
+          "name": "Install 600x300mm strip footing edge boards, kickers & release agent",
+          "critical": true
+        },
+        {
+          "wbs": "3.2",
+          "name": "Fix 2-layer A393 reinforcement cages in P1, P2, P3, Special & Core Base H",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 0.0,
+      "steel_erected_t": 0.0
+    },
+    {
+      "day": 10,
+      "start_frame": 432,
+      "end_frame": 479,
+      "active_phases": [
+        {
+          "wbs": "2.0",
+          "name": "Phase 2: Vertical Edge Formwork (~350 m\u00b2 Shutters)"
+        },
+        {
+          "wbs": "3.0",
+          "name": "Phase 3: Mesh Reinforcement (~450 m\u00b2 A393 Fabric)"
+        },
+        {
+          "wbs": "4a",
+          "name": "Phase 4a: Concrete Pouring (RC28/35, ~118 m\u00b3 Total)"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "2.2",
+          "name": "Erect formwork for P3 pads, Special Pads & Core Base H",
+          "critical": true
+        },
+        {
+          "wbs": "2.3",
+          "name": "Install 600x300mm strip footing edge boards, kickers & release agent",
+          "critical": true
+        },
+        {
+          "wbs": "3.2",
+          "name": "Fix 2-layer A393 reinforcement cages in P1, P2, P3, Special & Core Base H",
+          "critical": true
+        },
+        {
+          "wbs": "3.3",
+          "name": "Place 1-layer A393 mesh in strip footings & pre-pour structural sign-off",
+          "critical": true
+        },
+        {
+          "wbs": "4a.1",
+          "name": "Pour RC28/35 concrete for P1 (26.1 m\u00b3) & P2 (12.7 m\u00b3) pads + poker vibration",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 19.4,
+      "steel_erected_t": 0.0
+    },
+    {
+      "day": 11,
+      "start_frame": 480,
+      "end_frame": 527,
+      "active_phases": [
+        {
+          "wbs": "2.0",
+          "name": "Phase 2: Vertical Edge Formwork (~350 m\u00b2 Shutters)"
+        },
+        {
+          "wbs": "3.0",
+          "name": "Phase 3: Mesh Reinforcement (~450 m\u00b2 A393 Fabric)"
+        },
+        {
+          "wbs": "4a",
+          "name": "Phase 4a: Concrete Pouring (RC28/35, ~118 m\u00b3 Total)"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "2.3",
+          "name": "Install 600x300mm strip footing edge boards, kickers & release agent",
+          "critical": true
+        },
+        {
+          "wbs": "3.2",
+          "name": "Fix 2-layer A393 reinforcement cages in P1, P2, P3, Special & Core Base H",
+          "critical": true
+        },
+        {
+          "wbs": "3.3",
+          "name": "Place 1-layer A393 mesh in strip footings & pre-pour structural sign-off",
+          "critical": true
+        },
+        {
+          "wbs": "4a.1",
+          "name": "Pour RC28/35 concrete for P1 (26.1 m\u00b3) & P2 (12.7 m\u00b3) pads + poker vibration",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 38.8,
+      "steel_erected_t": 0.0
+    },
+    {
+      "day": 12,
+      "start_frame": 528,
+      "end_frame": 575,
+      "active_phases": [
+        {
+          "wbs": "3.0",
+          "name": "Phase 3: Mesh Reinforcement (~450 m\u00b2 A393 Fabric)"
+        },
+        {
+          "wbs": "4a",
+          "name": "Phase 4a: Concrete Pouring (RC28/35, ~118 m\u00b3 Total)"
+        },
+        {
+          "wbs": "4b",
+          "name": "Phase 4b: Concrete Curing & Formwork Stripping"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "3.2",
+          "name": "Fix 2-layer A393 reinforcement cages in P1, P2, P3, Special & Core Base H",
+          "critical": true
+        },
+        {
+          "wbs": "3.3",
+          "name": "Place 1-layer A393 mesh in strip footings & pre-pour structural sign-off",
+          "critical": true
+        },
+        {
+          "wbs": "4a.2",
+          "name": "Pour RC28/35 concrete for P3 (40.5 m\u00b3), Special Pads (17.6 m\u00b3) & Core H (8.7 m\u00b3)",
+          "critical": true
+        },
+        {
+          "wbs": "4b.1",
+          "name": "48-hour polythene sheet curing & concrete cube compression testing",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 61.1,
+      "steel_erected_t": 0.0
+    },
+    {
+      "day": 13,
+      "start_frame": 576,
+      "end_frame": 623,
+      "active_phases": [
+        {
+          "wbs": "3.0",
+          "name": "Phase 3: Mesh Reinforcement (~450 m\u00b2 A393 Fabric)"
+        },
+        {
+          "wbs": "4a",
+          "name": "Phase 4a: Concrete Pouring (RC28/35, ~118 m\u00b3 Total)"
+        },
+        {
+          "wbs": "4b",
+          "name": "Phase 4b: Concrete Curing & Formwork Stripping"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "3.3",
+          "name": "Place 1-layer A393 mesh in strip footings & pre-pour structural sign-off",
+          "critical": true
+        },
+        {
+          "wbs": "4a.2",
+          "name": "Pour RC28/35 concrete for P3 (40.5 m\u00b3), Special Pads (17.6 m\u00b3) & Core H (8.7 m\u00b3)",
+          "critical": true
+        },
+        {
+          "wbs": "4a.3",
+          "name": "Pour strip footings (~12.3 m\u00b3) & trench mass fill concrete",
+          "critical": true
+        },
+        {
+          "wbs": "4b.1",
+          "name": "48-hour polythene sheet curing & concrete cube compression testing",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 87.4,
+      "steel_erected_t": 0.0
+    },
+    {
+      "day": 14,
+      "start_frame": 624,
+      "end_frame": 671,
+      "active_phases": [
+        {
+          "wbs": "4a",
+          "name": "Phase 4a: Concrete Pouring (RC28/35, ~118 m\u00b3 Total)"
+        },
+        {
+          "wbs": "4b",
+          "name": "Phase 4b: Concrete Curing & Formwork Stripping"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "4a.2",
+          "name": "Pour RC28/35 concrete for P3 (40.5 m\u00b3), Special Pads (17.6 m\u00b3) & Core H (8.7 m\u00b3)",
+          "critical": true
+        },
+        {
+          "wbs": "4a.3",
+          "name": "Pour strip footings (~12.3 m\u00b3) & trench mass fill concrete",
+          "critical": true
+        },
+        {
+          "wbs": "4b.1",
+          "name": "48-hour polythene sheet curing & concrete cube compression testing",
+          "critical": true
+        },
+        {
+          "wbs": "4b.2",
+          "name": "Strip vertical edge shutters, clean formwork & backfill around pads",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 113.8,
+      "steel_erected_t": 0.0
+    },
+    {
+      "day": 15,
+      "start_frame": 672,
+      "end_frame": 719,
+      "active_phases": [
+        {
+          "wbs": "4a",
+          "name": "Phase 4a: Concrete Pouring (RC28/35, ~118 m\u00b3 Total)"
+        },
+        {
+          "wbs": "4b",
+          "name": "Phase 4b: Concrete Curing & Formwork Stripping"
+        },
+        {
+          "wbs": "5.0",
+          "name": "Phase 5: Substructure Masonry (Class B Outer Leaf, 7.3 N/mm\u00b2 Inner Blocks) to DPC & Beam-and-Block Readiness"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "4a.3",
+          "name": "Pour strip footings (~12.3 m\u00b3) & trench mass fill concrete",
+          "critical": true
+        },
+        {
+          "wbs": "4b.1",
+          "name": "48-hour polythene sheet curing & concrete cube compression testing",
+          "critical": true
+        },
+        {
+          "wbs": "4b.2",
+          "name": "Strip vertical edge shutters, clean formwork & backfill around pads",
+          "critical": true
+        },
+        {
+          "wbs": "5.1",
+          "name": "Set out brickwork/blockwork courses on cured strip footings & 1:3 mortar batching",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 0.0
+    },
+    {
+      "day": 16,
+      "start_frame": 720,
+      "end_frame": 767,
+      "active_phases": [
+        {
+          "wbs": "4b",
+          "name": "Phase 4b: Concrete Curing & Formwork Stripping"
+        },
+        {
+          "wbs": "5.0",
+          "name": "Phase 5: Substructure Masonry (Class B Outer Leaf, 7.3 N/mm\u00b2 Inner Blocks) to DPC & Beam-and-Block Readiness"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "4b.2",
+          "name": "Strip vertical edge shutters, clean formwork & backfill around pads",
+          "critical": true
+        },
+        {
+          "wbs": "5.1",
+          "name": "Set out brickwork/blockwork courses on cured strip footings & 1:3 mortar batching",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 0.0
+    },
+    {
+      "day": 17,
+      "start_frame": 768,
+      "end_frame": 815,
+      "active_phases": [
+        {
+          "wbs": "4b",
+          "name": "Phase 4b: Concrete Curing & Formwork Stripping"
+        },
+        {
+          "wbs": "5.0",
+          "name": "Phase 5: Substructure Masonry (Class B Outer Leaf, 7.3 N/mm\u00b2 Inner Blocks) to DPC & Beam-and-Block Readiness"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "4b.2",
+          "name": "Strip vertical edge shutters, clean formwork & backfill around pads",
+          "critical": true
+        },
+        {
+          "wbs": "5.2",
+          "name": "Lay Class B brick outer leaf (115 m\u00b2) & 7.3 N/mm\u00b2 dense block inner leaf with BS 1243 wall ties",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 0.0
+    },
+    {
+      "day": 18,
+      "start_frame": 816,
+      "end_frame": 863,
+      "active_phases": [
+        {
+          "wbs": "5.0",
+          "name": "Phase 5: Substructure Masonry (Class B Outer Leaf, 7.3 N/mm\u00b2 Inner Blocks) to DPC & Beam-and-Block Readiness"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "5.2",
+          "name": "Lay Class B brick outer leaf (115 m\u00b2) & 7.3 N/mm\u00b2 dense block inner leaf with BS 1243 wall ties",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 0.0
+    },
+    {
+      "day": 19,
+      "start_frame": 864,
+      "end_frame": 911,
+      "active_phases": [
+        {
+          "wbs": "5.0",
+          "name": "Phase 5: Substructure Masonry (Class B Outer Leaf, 7.3 N/mm\u00b2 Inner Blocks) to DPC & Beam-and-Block Readiness"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "5.2",
+          "name": "Lay Class B brick outer leaf (115 m\u00b2) & 7.3 N/mm\u00b2 dense block inner leaf with BS 1243 wall ties",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 0.0
+    },
+    {
+      "day": 20,
+      "start_frame": 912,
+      "end_frame": 959,
+      "active_phases": [
+        {
+          "wbs": "5.0",
+          "name": "Phase 5: Substructure Masonry (Class B Outer Leaf, 7.3 N/mm\u00b2 Inner Blocks) to DPC & Beam-and-Block Readiness"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "5.2",
+          "name": "Lay Class B brick outer leaf (115 m\u00b2) & 7.3 N/mm\u00b2 dense block inner leaf with BS 1243 wall ties",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 0.0
+    },
+    {
+      "day": 21,
+      "start_frame": 960,
+      "end_frame": 1007,
+      "active_phases": [
+        {
+          "wbs": "5.0",
+          "name": "Phase 5: Substructure Masonry (Class B Outer Leaf, 7.3 N/mm\u00b2 Inner Blocks) to DPC & Beam-and-Block Readiness"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "5.2",
+          "name": "Lay Class B brick outer leaf (115 m\u00b2) & 7.3 N/mm\u00b2 dense block inner leaf with BS 1243 wall ties",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 0.0
+    },
+    {
+      "day": 22,
+      "start_frame": 1008,
+      "end_frame": 1055,
+      "active_phases": [
+        {
+          "wbs": "5.0",
+          "name": "Phase 5: Substructure Masonry (Class B Outer Leaf, 7.3 N/mm\u00b2 Inner Blocks) to DPC & Beam-and-Block Readiness"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "5.2",
+          "name": "Lay Class B brick outer leaf (115 m\u00b2) & 7.3 N/mm\u00b2 dense block inner leaf with BS 1243 wall ties",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 0.0
+    },
+    {
+      "day": 23,
+      "start_frame": 1056,
+      "end_frame": 1103,
+      "active_phases": [
+        {
+          "wbs": "5.0",
+          "name": "Phase 5: Substructure Masonry (Class B Outer Leaf, 7.3 N/mm\u00b2 Inner Blocks) to DPC & Beam-and-Block Readiness"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "5.2",
+          "name": "Lay Class B brick outer leaf (115 m\u00b2) & 7.3 N/mm\u00b2 dense block inner leaf with BS 1243 wall ties",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 0.0
+    },
+    {
+      "day": 24,
+      "start_frame": 1104,
+      "end_frame": 1151,
+      "active_phases": [
+        {
+          "wbs": "5.0",
+          "name": "Phase 5: Substructure Masonry (Class B Outer Leaf, 7.3 N/mm\u00b2 Inner Blocks) to DPC & Beam-and-Block Readiness"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "5.3",
+          "name": "1:8 mass cavity fill to -150mm GL, 2000g Visqueen DPM lap to DPC, telescopic vents & QA handover sign-off",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 0.0
+    },
+    {
+      "day": 25,
+      "start_frame": 1152,
+      "end_frame": 1199,
+      "active_phases": [
+        {
+          "wbs": "5.0",
+          "name": "Phase 5: Substructure Masonry (Class B Outer Leaf, 7.3 N/mm\u00b2 Inner Blocks) to DPC & Beam-and-Block Readiness"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "5.3",
+          "name": "1:8 mass cavity fill to -150mm GL, 2000g Visqueen DPM lap to DPC, telescopic vents & QA handover sign-off",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 0.0
+    },
+    {
+      "day": 26,
+      "start_frame": 1200,
+      "end_frame": 1247,
+      "active_phases": [
+        {
+          "wbs": "6.0",
+          "name": "Phase 6: Structural Steel Frame Erection (106.4 t Gross / 118 Bases)"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "6.1",
+          "name": "3D holding bolt total station survey, grid audit (118 bases) & 50t mobile crane mobilisation",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 0.0
+    },
+    {
+      "day": 27,
+      "start_frame": 1248,
+      "end_frame": 1295,
+      "active_phases": [
+        {
+          "wbs": "6.0",
+          "name": "Phase 6: Structural Steel Frame Erection (106.4 t Gross / 118 Bases)"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "6.1",
+          "name": "3D holding bolt total station survey, grid audit (118 bases) & 50t mobile crane mobilisation",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 0.0
+    },
+    {
+      "day": 28,
+      "start_frame": 1296,
+      "end_frame": 1343,
+      "active_phases": [
+        {
+          "wbs": "6.0",
+          "name": "Phase 6: Structural Steel Frame Erection (106.4 t Gross / 118 Bases)"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "6.2",
+          "name": "Erect S355 primary columns (28.5 t) & primary floor/roof beams (46.2 t) across 118 pad bases",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 10.7
+    },
+    {
+      "day": 29,
+      "start_frame": 1344,
+      "end_frame": 1391,
+      "active_phases": [
+        {
+          "wbs": "6.0",
+          "name": "Phase 6: Structural Steel Frame Erection (106.4 t Gross / 118 Bases)"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "6.2",
+          "name": "Erect S355 primary columns (28.5 t) & primary floor/roof beams (46.2 t) across 118 pad bases",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 21.3
+    },
+    {
+      "day": 30,
+      "start_frame": 1392,
+      "end_frame": 1439,
+      "active_phases": [
+        {
+          "wbs": "6.0",
+          "name": "Phase 6: Structural Steel Frame Erection (106.4 t Gross / 118 Bases)"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "6.2",
+          "name": "Erect S355 primary columns (28.5 t) & primary floor/roof beams (46.2 t) across 118 pad bases",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 32.0
+    },
+    {
+      "day": 31,
+      "start_frame": 1440,
+      "end_frame": 1487,
+      "active_phases": [
+        {
+          "wbs": "6.0",
+          "name": "Phase 6: Structural Steel Frame Erection (106.4 t Gross / 118 Bases)"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "6.2",
+          "name": "Erect S355 primary columns (28.5 t) & primary floor/roof beams (46.2 t) across 118 pad bases",
+          "critical": true
+        },
+        {
+          "wbs": "6.3",
+          "name": "Erect pitched roof Pratt trusses (8.8 t), purlins & vertical/planar stability bracing (4.0 t)",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 45.2
+    },
+    {
+      "day": 32,
+      "start_frame": 1488,
+      "end_frame": 1535,
+      "active_phases": [
+        {
+          "wbs": "6.0",
+          "name": "Phase 6: Structural Steel Frame Erection (106.4 t Gross / 118 Bases)"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "6.2",
+          "name": "Erect S355 primary columns (28.5 t) & primary floor/roof beams (46.2 t) across 118 pad bases",
+          "critical": true
+        },
+        {
+          "wbs": "6.3",
+          "name": "Erect pitched roof Pratt trusses (8.8 t), purlins & vertical/planar stability bracing (4.0 t)",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 58.5
+    },
+    {
+      "day": 33,
+      "start_frame": 1536,
+      "end_frame": 1583,
+      "active_phases": [
+        {
+          "wbs": "6.0",
+          "name": "Phase 6: Structural Steel Frame Erection (106.4 t Gross / 118 Bases)"
+        },
+        {
+          "wbs": "7.0",
+          "name": "Phase 7: Unpropped Composite Metal Decking (1,880 m\u00b2 & Edge Trims)"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "6.2",
+          "name": "Erect S355 primary columns (28.5 t) & primary floor/roof beams (46.2 t) across 118 pad bases",
+          "critical": true
+        },
+        {
+          "wbs": "6.3",
+          "name": "Erect pitched roof Pratt trusses (8.8 t), purlins & vertical/planar stability bracing (4.0 t)",
+          "critical": true
+        },
+        {
+          "wbs": "7.1",
+          "name": "Hoisting, distribution & laying of 0.9/1.2mm trapezoidal profiled metal decking (1,880 m\u00b2)",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 71.7
+    },
+    {
+      "day": 34,
+      "start_frame": 1584,
+      "end_frame": 1631,
+      "active_phases": [
+        {
+          "wbs": "6.0",
+          "name": "Phase 6: Structural Steel Frame Erection (106.4 t Gross / 118 Bases)"
+        },
+        {
+          "wbs": "7.0",
+          "name": "Phase 7: Unpropped Composite Metal Decking (1,880 m\u00b2 & Edge Trims)"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "6.2",
+          "name": "Erect S355 primary columns (28.5 t) & primary floor/roof beams (46.2 t) across 118 pad bases",
+          "critical": true
+        },
+        {
+          "wbs": "6.3",
+          "name": "Erect pitched roof Pratt trusses (8.8 t), purlins & vertical/planar stability bracing (4.0 t)",
+          "critical": true
+        },
+        {
+          "wbs": "6.4",
+          "name": "High-strength non-shrink column baseplate grouting (118 No.) & bolt torque QA audit",
+          "critical": true
+        },
+        {
+          "wbs": "7.1",
+          "name": "Hoisting, distribution & laying of 0.9/1.2mm trapezoidal profiled metal decking (1,880 m\u00b2)",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 91.2
+    },
+    {
+      "day": 35,
+      "start_frame": 1632,
+      "end_frame": 1679,
+      "active_phases": [
+        {
+          "wbs": "6.0",
+          "name": "Phase 6: Structural Steel Frame Erection (106.4 t Gross / 118 Bases)"
+        },
+        {
+          "wbs": "7.0",
+          "name": "Phase 7: Unpropped Composite Metal Decking (1,880 m\u00b2 & Edge Trims)"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "6.3",
+          "name": "Erect pitched roof Pratt trusses (8.8 t), purlins & vertical/planar stability bracing (4.0 t)",
+          "critical": true
+        },
+        {
+          "wbs": "6.4",
+          "name": "High-strength non-shrink column baseplate grouting (118 No.) & bolt torque QA audit",
+          "critical": true
+        },
+        {
+          "wbs": "7.1",
+          "name": "Hoisting, distribution & laying of 0.9/1.2mm trapezoidal profiled metal decking (1,880 m\u00b2)",
+          "critical": true
+        },
+        {
+          "wbs": "7.2",
+          "name": "Install galvanised edge trims (620 m), restraint flashings & M&E service core penetrations",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 100.1
+    },
+    {
+      "day": 36,
+      "start_frame": 1680,
+      "end_frame": 1727,
+      "active_phases": [
+        {
+          "wbs": "6.0",
+          "name": "Phase 6: Structural Steel Frame Erection (106.4 t Gross / 118 Bases)"
+        },
+        {
+          "wbs": "7.0",
+          "name": "Phase 7: Unpropped Composite Metal Decking (1,880 m\u00b2 & Edge Trims)"
+        },
+        {
+          "wbs": "8.0",
+          "name": "Phase 8: Drawn-Arc Shear Connectors (4,750 No. Studs & Testing)"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "6.4",
+          "name": "High-strength non-shrink column baseplate grouting (118 No.) & bolt torque QA audit",
+          "critical": true
+        },
+        {
+          "wbs": "7.1",
+          "name": "Hoisting, distribution & laying of 0.9/1.2mm trapezoidal profiled metal decking (1,880 m\u00b2)",
+          "critical": true
+        },
+        {
+          "wbs": "7.2",
+          "name": "Install galvanised edge trims (620 m), restraint flashings & M&E service core penetrations",
+          "critical": true
+        },
+        {
+          "wbs": "8.1",
+          "name": "Drawn-arc through-deck welding of 19\u00d795mm LAW headed shear studs @ 300mm ctrs (4,750 No.)",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 106.4
+    },
+    {
+      "day": 37,
+      "start_frame": 1728,
+      "end_frame": 1775,
+      "active_phases": [
+        {
+          "wbs": "7.0",
+          "name": "Phase 7: Unpropped Composite Metal Decking (1,880 m\u00b2 & Edge Trims)"
+        },
+        {
+          "wbs": "8.0",
+          "name": "Phase 8: Drawn-Arc Shear Connectors (4,750 No. Studs & Testing)"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "7.1",
+          "name": "Hoisting, distribution & laying of 0.9/1.2mm trapezoidal profiled metal decking (1,880 m\u00b2)",
+          "critical": true
+        },
+        {
+          "wbs": "7.2",
+          "name": "Install galvanised edge trims (620 m), restraint flashings & M&E service core penetrations",
+          "critical": true
+        },
+        {
+          "wbs": "8.1",
+          "name": "Drawn-arc through-deck welding of 19\u00d795mm LAW headed shear studs @ 300mm ctrs (4,750 No.)",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 106.4
+    },
+    {
+      "day": 38,
+      "start_frame": 1776,
+      "end_frame": 1823,
+      "active_phases": [
+        {
+          "wbs": "7.0",
+          "name": "Phase 7: Unpropped Composite Metal Decking (1,880 m\u00b2 & Edge Trims)"
+        },
+        {
+          "wbs": "8.0",
+          "name": "Phase 8: Drawn-Arc Shear Connectors (4,750 No. Studs & Testing)"
+        },
+        {
+          "wbs": "9.0",
+          "name": "Phase 9: Thin-Film Intumescent Coating (3,395 m\u00b2 / 60-min Rating) & Handover"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "7.2",
+          "name": "Install galvanised edge trims (620 m), restraint flashings & M&E service core penetrations",
+          "critical": true
+        },
+        {
+          "wbs": "8.1",
+          "name": "Drawn-arc through-deck welding of 19\u00d795mm LAW headed shear studs @ 300mm ctrs (4,750 No.)",
+          "critical": true
+        },
+        {
+          "wbs": "9.1",
+          "name": "Steel surface prep, solvent wipe, Sa 2.5 blast inspection & 80\u00b5m zinc phosphate touch-up",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 106.4
+    },
+    {
+      "day": 39,
+      "start_frame": 1824,
+      "end_frame": 1871,
+      "active_phases": [
+        {
+          "wbs": "7.0",
+          "name": "Phase 7: Unpropped Composite Metal Decking (1,880 m\u00b2 & Edge Trims)"
+        },
+        {
+          "wbs": "8.0",
+          "name": "Phase 8: Drawn-Arc Shear Connectors (4,750 No. Studs & Testing)"
+        },
+        {
+          "wbs": "9.0",
+          "name": "Phase 9: Thin-Film Intumescent Coating (3,395 m\u00b2 / 60-min Rating) & Handover"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "7.2",
+          "name": "Install galvanised edge trims (620 m), restraint flashings & M&E service core penetrations",
+          "critical": true
+        },
+        {
+          "wbs": "8.1",
+          "name": "Drawn-arc through-deck welding of 19\u00d795mm LAW headed shear studs @ 300mm ctrs (4,750 No.)",
+          "critical": true
+        },
+        {
+          "wbs": "8.2",
+          "name": "Non-destructive 15\u00b0 bend testing (95 No.), stud ring testing & composite deck pre-pour sign-off",
+          "critical": true
+        },
+        {
+          "wbs": "9.1",
+          "name": "Steel surface prep, solvent wipe, Sa 2.5 blast inspection & 80\u00b5m zinc phosphate touch-up",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 106.4
+    },
+    {
+      "day": 40,
+      "start_frame": 1872,
+      "end_frame": 1919,
+      "active_phases": [
+        {
+          "wbs": "8.0",
+          "name": "Phase 8: Drawn-Arc Shear Connectors (4,750 No. Studs & Testing)"
+        },
+        {
+          "wbs": "9.0",
+          "name": "Phase 9: Thin-Film Intumescent Coating (3,395 m\u00b2 / 60-min Rating) & Handover"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "8.1",
+          "name": "Drawn-arc through-deck welding of 19\u00d795mm LAW headed shear studs @ 300mm ctrs (4,750 No.)",
+          "critical": true
+        },
+        {
+          "wbs": "8.2",
+          "name": "Non-destructive 15\u00b0 bend testing (95 No.), stud ring testing & composite deck pre-pour sign-off",
+          "critical": true
+        },
+        {
+          "wbs": "9.1",
+          "name": "Steel surface prep, solvent wipe, Sa 2.5 blast inspection & 80\u00b5m zinc phosphate touch-up",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 106.4
+    },
+    {
+      "day": 41,
+      "start_frame": 1920,
+      "end_frame": 1967,
+      "active_phases": [
+        {
+          "wbs": "8.0",
+          "name": "Phase 8: Drawn-Arc Shear Connectors (4,750 No. Studs & Testing)"
+        },
+        {
+          "wbs": "9.0",
+          "name": "Phase 9: Thin-Film Intumescent Coating (3,395 m\u00b2 / 60-min Rating) & Handover"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "8.2",
+          "name": "Non-destructive 15\u00b0 bend testing (95 No.), stud ring testing & composite deck pre-pour sign-off",
+          "critical": true
+        },
+        {
+          "wbs": "9.2",
+          "name": "Airless spray application of thin-film intumescent coating (3,395 m\u00b2 to 60-minute fire rating)",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 106.4
+    },
+    {
+      "day": 42,
+      "start_frame": 1968,
+      "end_frame": 2015,
+      "active_phases": [
+        {
+          "wbs": "8.0",
+          "name": "Phase 8: Drawn-Arc Shear Connectors (4,750 No. Studs & Testing)"
+        },
+        {
+          "wbs": "9.0",
+          "name": "Phase 9: Thin-Film Intumescent Coating (3,395 m\u00b2 / 60-min Rating) & Handover"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "8.2",
+          "name": "Non-destructive 15\u00b0 bend testing (95 No.), stud ring testing & composite deck pre-pour sign-off",
+          "critical": true
+        },
+        {
+          "wbs": "9.2",
+          "name": "Airless spray application of thin-film intumescent coating (3,395 m\u00b2 to 60-minute fire rating)",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 106.4
+    },
+    {
+      "day": 43,
+      "start_frame": 2016,
+      "end_frame": 2063,
+      "active_phases": [
+        {
+          "wbs": "9.0",
+          "name": "Phase 9: Thin-Film Intumescent Coating (3,395 m\u00b2 / 60-min Rating) & Handover"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "9.2",
+          "name": "Airless spray application of thin-film intumescent coating (3,395 m\u00b2 to 60-minute fire rating)",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 106.4
+    },
+    {
+      "day": 44,
+      "start_frame": 2064,
+      "end_frame": 2111,
+      "active_phases": [
+        {
+          "wbs": "9.0",
+          "name": "Phase 9: Thin-Film Intumescent Coating (3,395 m\u00b2 / 60-min Rating) & Handover"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "9.2",
+          "name": "Airless spray application of thin-film intumescent coating (3,395 m\u00b2 to 60-minute fire rating)",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 106.4
+    },
+    {
+      "day": 45,
+      "start_frame": 2112,
+      "end_frame": 2159,
+      "active_phases": [
+        {
+          "wbs": "9.0",
+          "name": "Phase 9: Thin-Film Intumescent Coating (3,395 m\u00b2 / 60-min Rating) & Handover"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "9.2",
+          "name": "Airless spray application of thin-film intumescent coating (3,395 m\u00b2 to 60-minute fire rating)",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 106.4
+    },
+    {
+      "day": 46,
+      "start_frame": 2160,
+      "end_frame": 2207,
+      "active_phases": [
+        {
+          "wbs": "9.0",
+          "name": "Phase 9: Thin-Film Intumescent Coating (3,395 m\u00b2 / 60-min Rating) & Handover"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "9.3",
+          "name": "Digital magnetic DFT gauge survey, ASFP Yellow Book compliance audit & superstructure handover",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 106.4
+    },
+    {
+      "day": 47,
+      "start_frame": 2208,
+      "end_frame": 2255,
+      "active_phases": [
+        {
+          "wbs": "9.0",
+          "name": "Phase 9: Thin-Film Intumescent Coating (3,395 m\u00b2 / 60-min Rating) & Handover"
+        }
+      ],
+      "active_tasks": [
+        {
+          "wbs": "9.3",
+          "name": "Digital magnetic DFT gauge survey, ASFP Yellow Book compliance audit & superstructure handover",
+          "critical": true
+        }
+      ],
+      "cut_made_ground_m3": 1137.7,
+      "cut_breccia_m3": 1751.4,
+      "fill_placed_m3": 797.0,
+      "concrete_poured_m3": 117.9,
+      "steel_erected_t": 106.4
+    }
+  ]
+}

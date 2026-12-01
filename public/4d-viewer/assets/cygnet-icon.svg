@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" role="img" aria-label="Cygnet Foundation Works Icon">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="padGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="brickGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded Slate Base -->
+  <rect x="2" y="2" width="76" height="76" rx="16" fill="url(#bgGrad)" stroke="#475569" stroke-width="2"/>
+  <!-- Subtle Blueprint Grid -->
+  <g stroke="#334155" stroke-width="1" opacity="0.6">
+    <line x1="20" y1="12" x2="20" y2="68"/>
+    <line x1="40" y1="12" x2="40" y2="68"/>
+    <line x1="60" y1="12" x2="60" y2="68"/>
+    <line x1="12" y1="20" x2="68" y2="20"/>
+    <line x1="12" y1="40" x2="68" y2="40"/>
+    <line x1="12" y1="60" x2="68" y2="60"/>
+  </g>
+  <!-- Strip Footing & Engineering Brickwork Perimeter -->
+  <rect x="14" y="14" width="52" height="52" rx="4" fill="none" stroke="url(#brickGrad)" stroke-width="3.5"/>
+  <!-- Foundation Pads (P1-P3 Grid) -->
+  <rect x="22" y="22" width="10" height="10" rx="1.5" fill="url(#padGrad)"/>
+  <rect x="35" y="22" width="10" height="10" rx="1.5" fill="url(#padGrad)"/>
+  <rect x="48" y="22" width="10" height="10" rx="1.5" fill="url(#padGrad)"/>
+  <rect x="22" y="35" width="10" height="10" rx="1.5" fill="url(#padGrad)"/>
+  <!-- Core Base H Accent -->
+  <path d="M35 35 H40 V39 H45 V35 H50 V58 H45 V44 H40 V58 H35 Z" fill="#f8fafc"/>
+  <rect x="22" y="48" width="10" height="10" rx="1.5" fill="url(#padGrad)"/>
+  <rect x="52" y="35" width="6" height="23" rx="1.5" fill="#94a3b8" opacity="0.85"/>
+  <!-- Critical Path Spark / Node -->
+  <circle cx="66" cy="14" r="4.5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
+</svg>

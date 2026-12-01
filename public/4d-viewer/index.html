@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4D Construction Viewer — Cygnet Foundation Works (JCC26-240)</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/cygnet-icon.svg">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: rgba(15, 23, 42, 0.86);
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --amber: #f59e0b;
+      --green: #10b981;
+      --brick: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+    #canvas-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+    }
+    .hud-top {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      pointer-events: none;
+    }
+    .hud-card {
+      pointer-events: auto;
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-row h1 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .nav-link {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 8px;
+    }
+    .nav-link:hover { color: var(--text); text-decoration: underline; }
+    .day-banner {
+      margin-top: 8px;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .day-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .phase-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .task-list {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      max-width: 460px;
+      line-height: 1.4;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(110px, 1fr));
+      gap: 10px 16px;
+    }
+    .metric-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .metric-val {
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .hud-bottom {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    button {
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--text);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    button:hover { background: rgba(56, 189, 248, 0.32); }
+    button.secondary {
+      background: rgba(148, 163, 184, 0.14);
+      border-color: var(--border);
+    }
+    button.secondary.active {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .time-readout {
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      min-width: 96px;
+      text-align: right;
+    }
+    .gantt-mini {
+      display: grid;
+      grid-template-columns: repeat(25, 1fr);
+      gap: 3px;
+      height: 10px;
+    }
+    .gantt-cell {
+      border-radius: 2px;
+      background: rgba(148, 163, 184, 0.2);
+      transition: background 0.15s;
+    }
+    .gantt-cell.done { background: rgba(56, 189, 248, 0.55); }
+    .gantt-cell.current { background: var(--amber); }
+    #loading {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      font-size: 15px;
+      color: var(--muted);
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://esm.sh/three@0.169.0",
+        "three/addons/": "https://esm.sh/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="loading">Loading 4D Gantt schedule &amp; 3D site meshes…</div>
+  <div id="canvas-wrap"></div>
+
+  <div class="hud-top">
+    <div class="hud-card">
+      <div class="brand-row">
+        <h1>Cygnet Foundation Works — 4D Schedule</h1>
+        <span class="badge">JCC26-240</span>
+        <a class="nav-link" href="./about.html">← Project Overview</a>
+      </div>
+      <div class="day-banner">
+        <span class="day-num" id="hud-day">Day 1 / 25</span>
+        <span class="phase-title" id="hud-phase">Phase 1a: Site Prep &amp; Redundant Sewer Removal</span>
+      </div>
+      <div class="task-list" id="hud-tasks">Loading tasks…</div>
+    </div>
+
+    <div class="hud-card">
+      <div class="metrics-grid">
+        <div>
+          <div class="metric-label">Cut Made Ground</div>
+          <div class="metric-val" id="m-cut-mg">0.0 m³</div>
+        </div>
+        <div>
+          <div class="metric-label">Cut Breccia</div>
+          <div class="metric-val" id="m-cut-br">0.0 m³</div>
+        </div>
+        <div>
+          <div class="metric-label">Fill Placed</div>
+          <div class="metric-val" id="m-fill">0.0 m³</div>
+        </div>
+        <div>
+          <div class="metric-label">Concrete Poured</div>
+          <div class="metric-val" id="m-conc">0.0 m³</div>
+        </div>
+        <div>
+          <div class="metric-label">Steel Erected</div>
+          <div class="metric-val" id="m-steel">0.0 t</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hud-bottom">
+    <div class="hud-card" style="padding: 8px 14px; display: flex; flex-wrap: wrap; gap: 12px; font-size: 11px; color: var(--muted);">
+      <span><strong style="color:#f59e0b;">■</strong> Made Ground Cut</span>
+      <span><strong style="color:#ea580c;">■</strong> Breccia Cut</span>
+      <span><strong style="color:#10b981;">■</strong> Fill Embankment</span>
+      <span><strong style="color:#a855f7;">■</strong> Sewer Trench</span>
+      <span><strong style="color:#fbbf24;">■</strong> Formwork</span>
+      <span><strong style="color:#38bdf8;">■</strong> A393 Rebar</span>
+      <span><strong style="color:#f8fafc;">■</strong> RC28/35 Pour</span>
+      <span><strong style="color:#2dd4bf;">■</strong> Curing/Strip</span>
+      <span><strong style="color:#ef4444;">■</strong> Brickwork (DPC)</span>
+      <span><strong style="color:#60a5fa;">■</strong> S355 Steel Frame</span>
+      <span><strong style="color:#e2e8f0;">■</strong> Intumescent Coat</span>
+      <span><strong style="color:#c2785c;">■</strong> Facade Walls</span>
+      <span><strong style="color:#7dd3fc;">■</strong> Glazed Windows</span>
+      <span><strong style="color:#64748b;">■</strong> Zinc Roof</span>
+    </div>
+    <div class="hud-card">
+      <div class="controls-row">
+        <button id="btn-play">Pause</button>
+        <button id="btn-reset" class="secondary">Reset</button>
+        <button id="btn-orbit" class="secondary active">Slow Orbit: On</button>
+        <input id="scrubber" type="range" min="0" max="25" step="0.02" value="0">
+        <span class="time-readout" id="time-readout">00.0s / 50.0s</span>
+      </div>
+      <div class="gantt-mini" id="gantt-mini" style="margin-top: 10px;"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
+
+    const wrap = document.getElementById('canvas-wrap');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b1120);
+
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 5000);
+    camera.position.set(45, 32, 45);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    wrap.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.7;
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+    const sun = new THREE.DirectionalLight(0xfff7ed, 1.4);
+    sun.position.set(60, 90, 40);
+    scene.add(sun);
+
+    const grid = new THREE.GridHelper(120, 40, 0x334155, 0x1e293b);
+    scene.add(grid);
+
+    const FBX_FILES = {
+      civils: './assets/fbx/SM_Cygnet_Site_Civils.fbx',
+      egl: './assets/fbx/SM_Cygnet_EGL_Wireframe.fbx',
+      sewer: './assets/fbx/SM_Cygnet_Sewer_Trench.fbx',
+      cutMg: './assets/fbx/SM_Cygnet_Cut_MadeGround.fbx',
+      cutBr: './assets/fbx/SM_Cygnet_Cut_Breccia.fbx',
+      fill: './assets/fbx/SM_Cygnet_Fill_Volume.fbx',
+      formation: './assets/fbx/SM_Cygnet_Proposed_Formation.fbx',
+      pads12: './assets/fbx/SM_Cygnet_Pads_P1_P2.fbx',
+      pads3: './assets/fbx/SM_Cygnet_Pads_P3_Core.fbx',
+      strips: './assets/fbx/SM_Cygnet_Strip_Footings_CAD.fbx',
+      steelColsW: './assets/fbx/SM_Cygnet_Steel_Cols_West.fbx',
+      steelColsM: './assets/fbx/SM_Cygnet_Steel_Cols_Mid.fbx',
+      steelColsE: './assets/fbx/SM_Cygnet_Steel_Cols_East.fbx',
+      steelBeamsW: './assets/fbx/SM_Cygnet_Steel_Beams_West.fbx',
+      steelBeamsM: './assets/fbx/SM_Cygnet_Steel_Beams_Mid.fbx',
+      steelBeamsE: './assets/fbx/SM_Cygnet_Steel_Beams_East.fbx',
+      steelRoofW: './assets/fbx/SM_Cygnet_Steel_Roof_West.fbx',
+      steelRoofM: './assets/fbx/SM_Cygnet_Steel_Roof_Mid.fbx',
+      steelRoofE: './assets/fbx/SM_Cygnet_Steel_Roof_East.fbx',
+      walls: './assets/fbx/SM_Cygnet_Massing_Walls.fbx',
+      winFrames: './assets/fbx/SM_Cygnet_Window_Frames.fbx',
+      winGlass: './assets/fbx/SM_Cygnet_Window_Glass.fbx',
+      roof: './assets/fbx/SM_Cygnet_Massing_Roof.fbx',
+    };
+
+    const STAGE_COLORS = {
+      civils: 0x475569,
+      egl: 0x38bdf8,
+      sewer: 0xa855f7,
+      cutMg: 0xf59e0b,
+      cutBr: 0xea580c,
+      fill: 0x10b981,
+      formation: 0x1e293b,
+      footings_formwork: 0xfbbf24,
+      footings_rebar: 0x38bdf8,
+      footings_pour: 0xf8fafc,
+      footings_cure: 0x2dd4bf,
+      footings_brick: 0xef4444,
+      steel_erect: 0x60a5fa,
+      steel_deck: 0x38bdf8,
+      steel_studs: 0xa855f7,
+      steel_fire: 0xf1f5f9,
+      walls: 0xc2785c,
+      winFrames: 0xe2e8f0,
+      winGlass: 0x0f293a,
+      roof: 0x475569,
+    };
+
+    const loader = new FBXLoader();
+    const models = {};
+    const siteGroup = new THREE.Group();
+    scene.add(siteGroup);
+
+    function applyColor(obj, hex, opacity = 1.0, emissiveIntensity = 0.22) {
+      obj.traverse((child) => {
+        if (child.isMesh) {
+          if (obj === models.winFrames) {
+            child.material = new THREE.MeshPhysicalMaterial({
+              color: hex,
+              roughness: 0.10,
+              metalness: 0.95,
+              clearcoat: 0.8,
+              clearcoatRoughness: 0.06,
+              reflectivity: 1.0,
+              side: THREE.DoubleSide,
+            });
+            return;
+          }
+          if (obj === models.winGlass) {
+            child.material = new THREE.MeshPhysicalMaterial({
+              color: hex,
+              roughness: 0.05,
+              metalness: 0.25,
+              clearcoat: 1.0,
+              clearcoatRoughness: 0.04,
+              reflectivity: 1.0,
+              transparent: true,
+              opacity: 0.88,
+            });
+            return;
+          }
+          child.material = new THREE.MeshStandardMaterial({
+            color: hex,
+            emissive: hex,
+            emissiveIntensity,
+            roughness: 0.55,
+            metalness: 0.15,
+            transparent: opacity < 1.0,
+            opacity,
+            depthWrite: opacity >= 0.99,
+            polygonOffset: true,
+            polygonOffsetFactor: -1,
+            side: (obj === models.walls || obj === models.roof) ? THREE.DoubleSide : THREE.FrontSide,
+            wireframe: obj === models.egl,
+          });
+        }
+      });
+    }
+
+    async function init() {
+      const scheduleRes = await fetch('./assets/cygnet_4d_gantt.json');
+      const schedule = await scheduleRes.json();
+
+      const entries = Object.entries(FBX_FILES);
+      await Promise.all(entries.map(([key, url]) => new Promise((resolve) => {
+        loader.load(url, (obj) => {
+          obj.scale.setScalar(0.01); // cm -> m
+          models[key] = obj;
+          const opacity = key === 'egl' ? 0.55 : key === 'civils' ? 0.35 : key === 'formation' ? 0.65 : key === 'winGlass' ? 0.52 : 1.0;
+          const emissive = (key === 'civils' || key === 'formation' || key === 'winFrames') ? 0.05 : 0.25;
+          applyColor(obj, STAGE_COLORS[key] || 0x94a3b8, opacity, emissive);
+          if (key === 'roof') obj.position.y += 0.18;
+          siteGroup.add(obj);
+          resolve();
+        }, undefined, () => resolve());
+      })));
+
+      // Center camera on site
+      const box = new THREE.Box3().setFromObject(siteGroup);
+      if (!box.isEmpty()) {
+        const center = box.getCenter(new THREE.Vector3());
+        const size = box.getSize(new THREE.Vector3());
+        const maxDim = Math.max(size.x, size.y, size.z);
+        controls.target.copy(center);
+        camera.position.set(center.x + maxDim * 0.9, center.y + maxDim * 0.65, center.z + maxDim * 0.9);
+        controls.update();
+      }
+
+      document.getElementById('loading').style.display = 'none';
+
+      // Build mini Gantt cells
+      const ganttMini = document.getElementById('gantt-mini');
+      ganttMini.style.gridTemplateColumns = `repeat(${schedule.timeline.total_days}, 1fr)`;
+      const cells = [];
+      for (let d = 1; d <= schedule.timeline.total_days; d++) {
+        const div = document.createElement('div');
+        div.className = 'gantt-cell';
+        div.title = `Day ${d}`;
+        ganttMini.appendChild(div);
+        cells.push(div);
+      }
+
+      let playing = true;
+      let simDay = 0; // 0..totalDays
+      const secPerDay = schedule.timeline.seconds_per_day;
+      const totalDays = schedule.timeline.total_days;
+
+      const btnPlay = document.getElementById('btn-play');
+      const btnReset = document.getElementById('btn-reset');
+      const btnOrbit = document.getElementById('btn-orbit');
+      const scrubber = document.getElementById('scrubber');
+      scrubber.max = String(totalDays);
+
+      btnPlay.onclick = () => {
+        playing = !playing;
+        btnPlay.textContent = playing ? 'Pause' : 'Play';
+      };
+      btnReset.onclick = () => { simDay = 0; };
+      btnOrbit.onclick = () => {
+        controls.autoRotate = !controls.autoRotate;
+        btnOrbit.classList.toggle('active', controls.autoRotate);
+        btnOrbit.textContent = `Slow Orbit: ${controls.autoRotate ? 'On' : 'Off'}`;
+      };
+      scrubber.oninput = () => {
+        simDay = parseFloat(scrubber.value);
+      };
+
+      let lastFootingsPhase = '';
+      let lastSteelPhase = '';
+      function updateSceneForDay(dayFloat) {
+        const day = Math.max(1, Math.min(totalDays, Math.ceil(dayFloat || 1)));
+        const info = schedule.days[day - 1];
+
+        document.getElementById('hud-day').textContent = `Day ${day} / ${totalDays}`;
+        document.getElementById('hud-phase').textContent = info.active_phases.map((p) => p.name).join(' • ') || 'Handover';
+        document.getElementById('hud-tasks').textContent = info.active_tasks.map((t) => `${t.wbs}: ${t.name}`).join(' | ') || 'Substructure Complete';
+        document.getElementById('m-cut-mg').textContent = `${info.cut_made_ground_m3.toFixed(1)} m³`;
+        document.getElementById('m-cut-br').textContent = `${info.cut_breccia_m3.toFixed(1)} m³`;
+        document.getElementById('m-fill').textContent = `${info.fill_placed_m3.toFixed(1)} m³`;
+        document.getElementById('m-conc').textContent = `${info.concrete_poured_m3.toFixed(1)} m³`;
+        document.getElementById('m-steel').textContent = `${(info.steel_erected_t || 0).toFixed(1)} t`;
+        document.getElementById('time-readout').textContent = `${(dayFloat * secPerDay).toFixed(1)}s / ${(totalDays * secPerDay).toFixed(1)}s`;
+
+        cells.forEach((c, idx) => {
+          c.classList.toggle('done', idx + 1 < day);
+          c.classList.toggle('current', idx + 1 === day);
+        });
+
+        if (models.civils) models.civils.visible = true;
+        if (models.egl) models.egl.visible = day <= 5;
+        if (models.sewer) models.sewer.visible = day >= 3 && day <= 6;
+        if (models.cutMg) models.cutMg.visible = day >= 3 && day <= 5;
+        if (models.cutBr) models.cutBr.visible = day >= 4 && day <= 6;
+        if (models.fill) models.fill.visible = day >= 4 && day <= 6;
+        if (models.formation) models.formation.visible = day >= 6;
+
+        if (models.pads12) models.pads12.visible = day >= 5;
+        if (models.pads3) models.pads3.visible = day >= 7;
+        if (models.strips) models.strips.visible = day >= 8;
+        const phaseKey = day >= 15 ? 'footings_brick'
+          : day >= 12 ? 'footings_cure'
+          : day >= 10 ? 'footings_pour'
+          : day >= 7 ? 'footings_rebar'
+          : 'footings_formwork';
+        if (phaseKey !== lastFootingsPhase) {
+          lastFootingsPhase = phaseKey;
+          [models.pads12, models.pads3, models.strips].forEach((m) => {
+            if (m) applyColor(m, STAGE_COLORS[phaseKey], 1.0, 0.32);
+          });
+        }
+
+        if (models.steelColsW) models.steelColsW.visible = day >= 28;
+        if (models.steelColsM) models.steelColsM.visible = day >= 29;
+        if (models.steelColsE) models.steelColsE.visible = day >= 30;
+        if (models.steelBeamsW) models.steelBeamsW.visible = day >= 30;
+        if (models.steelBeamsM) models.steelBeamsM.visible = day >= 31;
+        if (models.steelBeamsE) models.steelBeamsE.visible = day >= 32;
+        if (models.steelRoofW) models.steelRoofW.visible = day >= 32 && day < 44;
+        if (models.steelRoofM) models.steelRoofM.visible = day >= 33 && day < 44;
+        if (models.steelRoofE) models.steelRoofE.visible = day >= 34 && day < 44;
+        if (models.walls) models.walls.visible = day >= 40;
+        if (models.winFrames) models.winFrames.visible = day >= 42;
+        if (models.winGlass) models.winGlass.visible = day >= 42;
+        if (models.roof) models.roof.visible = day >= 44;
+        const steelKey = day >= 38 ? 'steel_fire'
+          : day >= 36 ? 'steel_studs'
+          : day >= 33 ? 'steel_deck'
+          : 'steel_erect';
+        if (steelKey !== lastSteelPhase) {
+          lastSteelPhase = steelKey;
+          [
+            models.steelColsW, models.steelColsM, models.steelColsE,
+            models.steelBeamsW, models.steelBeamsM, models.steelBeamsE,
+            models.steelRoofW, models.steelRoofM, models.steelRoofE,
+          ].forEach((m) => {
+            if (m) applyColor(m, STAGE_COLORS[steelKey], 1.0, 0.28);
+          });
+        }
+      }
+
+      let last = performance.now();
+      function animate(now) {
+        requestAnimationFrame(animate);
+        const dt = (now - last) / 1000;
+        last = now;
+
+        if (playing) {
+          simDay += dt / secPerDay;
+          if (simDay > totalDays) simDay = 0;
+          scrubber.value = simDay.toFixed(2);
+        }
+        updateSceneForDay(simDay);
+        controls.update();
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(animate);
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
