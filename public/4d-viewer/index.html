@@ -72,12 +72,20 @@
       border: 1px solid rgba(56, 189, 248, 0.35);
     }
     .nav-link {
+      display: inline-flex;
+      align-items: center;
       font-size: 12px;
-      color: var(--muted);
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 6px;
+      padding: 4px 10px;
       text-decoration: none;
-      margin-left: 8px;
+      margin-left: 6px;
+      transition: background 0.15s, color 0.15s;
     }
-    .nav-link:hover { color: var(--text); text-decoration: underline; }
+    .nav-link:hover { background: var(--accent); color: #0b1120; text-decoration: none; }
     .day-banner {
       margin-top: 8px;
       display: flex;
@@ -208,7 +216,8 @@
       <div class="brand-row">
         <h1>Cygnet Foundation Works — 4D Schedule</h1>
         <span class="badge">JCC26-240</span>
-        <a class="nav-link" href="./about.html">← Project Overview</a>
+        <a class="nav-link" href="../">← Back to Main Page</a>
+        <a class="nav-link" href="../4d-video/">4D Render Video</a>
       </div>
       <div class="day-banner">
         <span class="day-num" id="hud-day">Day 1 / 25</span>
